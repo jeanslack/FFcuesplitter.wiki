@@ -1,3 +1,3 @@
 Welcome to the FFcuesplitter wiki!
 
-Examples
+[Examples](https://github.com/jeanslack/FFcuesplitter/wiki/Examples)
