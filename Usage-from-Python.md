@@ -60,7 +60,7 @@ myfile = FFCueSplitter('Three Samples_ASCII.cue', progress_meter='tqdm')
 myfile.open_cuefile()
 
 with tempfile.TemporaryDirectory(suffix=None, prefix='ffcuesplitter_', dir=None) as tmpdir:
-    myfile.kwargs['tempdir'] = '/tmp/mytempdir'
+    myfile.kwargs['tempdir'] = tmpdir
     myfile.ffmpeg_arguments()
     try:
         myfile.processing(myfile.arguments[1], myfile.seconds[1]) # Audio track number 2 should be extracted
@@ -71,6 +71,7 @@ with tempfile.TemporaryDirectory(suffix=None, prefix='ffcuesplitter_', dir=None)
 
 Case Two (Another possible implementation)   
 ```Python
+import sys
 import shutil
 import tempfile
 from ffcuesplitter.cuesplitter import FFCueSplitter
@@ -80,8 +81,11 @@ myfiles = FFCueSplitter('Three Samples_ASCII.cue', progress_meter='tqdm')
 try:
     myfiles.open_cuefile()
 except Exception as err:
-    print(err)
-    # it would be better not to continue here (sys.exit())
+    sys.exit(err)
+
+# Check for file overwriting (optional but useful)
+if myfiles.check_for_overwriting() is True or myfiles.audiotracks == []:
+    sys.exit()
 
 tmpdir = tempfile.mkdtemp(suffix=None, prefix='FFcuesplitterGUI_', dir=None)
 myfiles.kwargs['tempdir'] = tmpdir
