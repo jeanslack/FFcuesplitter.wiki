@@ -38,17 +38,24 @@ mixed
 
 `ffcuesplitter -i 'file1.cue' '/my/folder1' 'my/folder2' 'file2.cue' ...`
 
+### Recursion
+
+The `-r` or `--recursive` option is used to search for CUE sheet files with suffix `.cue` or `.CUE` in all sub-directories starting from the main directory, i.e. the one you gave as an argument to the `-i` option. If you didn't give folders as arguments this option will do nothing.
+
 ### How do I specify the output?
 
 You can specify a single output folder for all input files with the `-o` option. If you specify a folder that doesn't exist yet, it will be created automatically. If no `-o` option is specified, the output files will be written to the default output folder (the same as input file/s).
 
 Example:
 
-`ffcuesplitter -i 'file1.cue' -o 'My/new/folder'`
+`ffcuesplitter -i 'file1.cue' -o '/My/new/folder'`
 
 ### Overwrite existing files
 
 By default, the program will ask the user to make a choice in the case of already existing files. However you can specify a different action using the `-ow` option. The `-ow` option expects one of three arguments : `ask, never, always`
-- _ask_ is the default option which will always ASK for a user response for each file to be overwritten or not.
-- _never_ it will never overwrite files that already exist in the destination path.
-- _always_ will always overwrite files that already exist in the destination path.
+- _ask_ Is the default option which will always ASK for a user response for each file to be overwritten or not.
+- _never_ It will never overwrite files that already exist in the destination path.
+- _always_ Force overwrite existing files. Will always overwrite files that already exist in the destination path.
+
+
+
