@@ -7,7 +7,7 @@ _For more details, type_ `help(FFCueSplitter)`
 
 Arguments passed to the constructor
 ```python
-FFCueSplitter(filename, outputdir='.', subfolders='', 
+FFCueSplitter(filename, outputdir='.', collection='', 
               suffix='flac', overwrite="ask", ffmpeg_cmd='ffmpeg', 
               ffmpeg_loglevel="info", ffprobe_cmd="ffprobe", ffmpeg_add_params='', 
               progress_meter="standard", dry=False)
@@ -15,7 +15,7 @@ FFCueSplitter(filename, outputdir='.', subfolders='',
 Parameters meaning
 - ***filename:*** _(str)_ absolute or relative CUE sheet file.
 - ***outputdir:*** _(str)_ absolute or relative pathname to output files, default is `"."`
-- ***subfolders:*** _(str)_ auto-create sufolders, one of `"artist+album", "artist", "album"`, default is `""` .
+- ***collection:*** _(str)_ auto-create additional sub-folders, one of `"artist+album", "artist", "album"`, default is `""` .
 - ***suffix:*** _(str)_ output format, one of `"wav", "flac", "mp3", "ogg", "copy"`, default is `"flac"` .
 - ***overwrite:*** _(str)_ overwriting options, one of `"ask", "never", "always"`, default is `"ask"`.
 - ***ffmpeg_cmd:*** _(str)_ an absolute path command of ffmpeg, default is `"ffmpeg"`
