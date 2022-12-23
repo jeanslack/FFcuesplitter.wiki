@@ -40,7 +40,7 @@ mixed
 
 ### Recursion
 
-The `-r` or `--recursive` option is used to search for CUE sheet files with suffix `.cue` or `.CUE` in all sub-directories starting from the main directory, i.e. the one you gave as an argument to the `-i` option. If you didn't give folders as arguments this option will do nothing.
+The `-r` option is used to search for CUE sheet files based on the `.cue` suffix in all sub-folders starting from the base folder, i.e. the one you passed as an argument to the `-i` option. If you didn't passed at least a folder as argument this option will simply do nothing.
 
 ### How do I specify the output?
 
@@ -56,6 +56,14 @@ By default, the program will ask the user to make a choice in the case of alread
 - _ask_ Is the default option which will always ASK for a user response for each file to be overwritten or not.
 - _never_ It will never overwrite files that already exist in the destination path.
 - _always_ Force overwrite existing files. Will always overwrite files that already exist in the destination path.
+
+### Audio collection folders 
+
+Since the program saves split tracks without creating other folders, using the `-ac` option you can define a hierarchy for your audio collection, for example `Artist/Album/Track-number - Title`. This option requires one of the following arguments: `artist+album, artist, album`
+
+- _artist+album_ Creates two more sub-folders with artist and album names in the specified or default destination path.
+- _artist_ Creates a single sub-folders with the artist's name in the specified or default destination path.
+- _album_ Creates a single sub-folders with the album name in the specified or default destination path.
 
 
 
