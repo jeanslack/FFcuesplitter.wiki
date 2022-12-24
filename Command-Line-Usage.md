@@ -24,13 +24,13 @@ The program takes one or more input files of type **"CUE"** sheet and/or folders
 
 ### How do I specify the input?
 
-Just give the `-i` option and pass one or more input files or folders to the program as arguments separated by a space from each other.   
+Just give the `-i` option and pass one or more input files or folders to the program as arguments separated by a space from each other, for example:   
 
-Example:
+just a file
 
 `ffcuesplitter -i 'file1.cue'`
 
-with a folder
+just a folder
 
 `ffcuesplitter -i '/my/folder1'`
 
@@ -38,13 +38,15 @@ mixed
 
 `ffcuesplitter -i 'file1.cue' '/my/folder1' 'my/folder2' 'file2.cue' ...`
 
-### Recursion
+### Well how can I process a bunch of cue files at once?
 
-The `-r` option is used to search for CUE sheet files based on the `.cue` suffix in all sub-folders starting from the base folder, i.e. the one you passed as an argument to the `-i` option. If you didn't passed at least a folder as argument this option will simply do nothing.
+If you have many cue files in multiple folders on your file system, then just pass them as an argument to the `-i` option.
+If instead all your cue files are cataloged in various sub-folders you should use the procedure above but using the `-r` option.
+The `-r` option works recursively with directories only and expect no arguments. It is used to search for CUE sheet files based on the `.cue` suffix in all sub-folders starting from a base folder (called root folder). A base folder it is the one you passed as an argument to the `-i` option. If you didn't passed at least a folder as argument this option will simply do nothing.
 
 ### How do I specify the output?
 
-You can specify a single output folder for all input files with the `-o` option. If you specify a folder that doesn't exist yet, it will be created automatically. If no `-o` option is specified, the output files will be written to the default output folder (the same as input file/s).
+You can specify a single output folder for all input files processed with the `-o` option. If you specify a folder that doesn't exist yet, it will be created automatically. If no `-o` option is specified, the output files will be written to the default output folder, the same as input file(s).
 
 Example:
 
@@ -52,8 +54,8 @@ Example:
 
 ### Output audio format
 
-The following audio formats are available as arguments to the `-f` option: `wav`, `flac`, `mp3`, `ogg`, `copy`.   
-The `copy` argument is not actually an audio format but is used to copy the source format without any quality lossless and just fast splitting of the audio tracks.
+The following audio formats are available as arguments using the `-f` option: `wav`, `flac`, `mp3`, `ogg`, `copy`.   
+The `copy` argument is not actually an audio format but is used to copy the source format without any quality lossless, just fast splitting of the audio tracks.
 
 ### `--ffmpeg-add-params` option
 
@@ -66,31 +68,42 @@ Example:
 
 ### Overwrite existing files
 
-By default, the program will ask the user to make a choice in the case of already existing files. However you can specify a different action using the `-ow` option. The `-ow` option expects one of three arguments : `ask`, `never`, `always`
-- _ask_ Is the default option which will always ASK for a user response for each file to be overwritten or not.
-- _never_ It will never overwrite files that already exist in the destination path.
-- _always_ Force overwrite existing files. Will always overwrite files that already exist in the destination path.
+By default, the program will ask the user to make a choice in the case of already existing files. However you can specify a different action using the `-ow` option. The `-ow` option expects one of the following arguments: `ask`, `never`, `always`.
+
+- `ask` Is the default option which will always ASK for a user response for each file to be overwritten or not.
+- `never` It will never overwrite files that already exist in the destination path.
+- `always` Force overwrite existing files. Will always overwrite files that already exist in the destination path.
 
 ### Automatically generate audio collection folders
 
-Since the program saves split tracks without creating other folders, using the `-c` option you can define a hierarchy for your audio collection, for example `Artist/Album/Track-number - Title`. This option requires one of the following arguments: `artist+album`, `artist`, `album`
+Since the program saves split tracks without creating other folders, using the `-c` option you can define a hierarchy for your audio collection, for example `Artist/Album/Track-number - Title`. This option expects one of the following arguments: `artist+album`, `artist`, `album`
 
-- _artist+album_ Creates two more sub-folders with artist and album names in a specified or default destination path.
-- _artist_ Creates a single sub-folders with the artist's name in the specified or default destination path.
-- _album_ Creates a single sub-folders with the album name in the specified or default destination path.
+- `artist+album` Creates two more sub-folders with artist and album names in a specified or default destination path.
+- `artist` Creates a single sub-folders with the artist's name in the specified or default destination path.
+- `album` Creates a single sub-folders with the album name in the specified or default destination path.
 
 ### The `--ffmpeg-cmd` and `--ffprobe-cmd` options 
 
-These options set the full path to one of the executables other than the system defaults or you can provide a filename available at `$PATH`. By default it is `ffmpeg` and `ffprobe`
+Each of these options sets the full path to the executable other than the system default. or you can provide the filename available at `$PATH`. By default it is `ffmpeg` and `ffprobe` respectively.
 
 ### `--ffmpeg-loglevel` option
 
-The `--ffmpeg-loglevel` option also allows you to specify a log level for messages given by FFmpeg while processing files. This option accepts the following arguments: `error`, `warning`, `info`, `verbose`, `debug` the default is `info`.
+The log level option allows you to specify a log level for messages given by FFmpeg while processing files. This option expects one of the following arguments: `error`, `warning`, `info`, `verbose`, `debug`, default is `info`.
+For the meaning of log levels please see the [FFmpeg documentation](https://ffmpeg.org/ffmpeg.html#Generic-options).
 
-### Progress meter 
+### Progress meter mode `-p` `--progress-meter`
 
-The `-p` option is how processing progress is displayed.
+This option expects one of the following arguments: `tqdm`, `standard`.
+The progress meter mode is how processing progress is displayed.
 
-### Dry option
+- `tqdm` show a progress bar and a few other data in the command line window.
+- `standard` shows typical progress with FFmpeg's more or less verbose output messages.
+
+### `--dry` option
 
 The `--dry` option perform the dry run with no changes done to filesystem. Only show what would be done.
+You may enjoy using this option to try and see the results of many of the options described above.
+
+### `-h` and `--version` options
+
+The `-h` option gives you help for all program options. The `--version` option will give you the program version and release date
