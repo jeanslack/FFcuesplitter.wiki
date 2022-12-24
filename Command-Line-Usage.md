@@ -50,6 +50,20 @@ Example:
 
 `ffcuesplitter -i 'file1.cue' -o '/My/new/folder'`
 
+### Output audio format
+
+The following audio formats are available as arguments to the `-f` option: `wav`, `flac`, `mp3`, `ogg`, `copy`.   
+The `copy` argument is not actually an audio format but is used to copy the source format without any quality lossless and just fast splitting of the audio tracks.
+
+### `--ffmpeg-add-params` option
+
+The `--ffmpeg-add-params` option allows you to add your own parameters to the ffmpeg command line, as codec quality, etc. Note, all
+additional parameters must be quoted.
+
+Example:
+
+`ffcuesplitter -i 'file1.cue' -f mp3 --ffmpeg-add-params '-b:a 320k'`
+
 ### Overwrite existing files
 
 By default, the program will ask the user to make a choice in the case of already existing files. However you can specify a different action using the `-ow` option. The `-ow` option expects one of three arguments : `ask`, `never`, `always`
@@ -72,15 +86,6 @@ These options set the full path to one of the executables other than the system 
 ### `--ffmpeg-loglevel` option
 
 The `--ffmpeg-loglevel` option also allows you to specify a log level for messages given by FFmpeg while processing files. This option accepts the following arguments: `error`, `warning`, `info`, `verbose`, `debug` the default is `info`.
-
-### `--ffmpeg-add-params` option
-
-The `--ffmpeg-add-params` option allows you to add your own parameters to the ffmpeg command line, as codec quality, etc. Note, all
-additional parameters must be quoted.
-
-Example:
-
-`ffcuesplitter -i 'file1.cue' -f mp3 --ffmpeg-add-params '-b:a 320k'`
 
 ### Progress meter 
 
