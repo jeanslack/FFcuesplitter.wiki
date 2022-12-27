@@ -20,7 +20,7 @@ ffcuesplitter -i FILENAMES DIRNAMES [FILENAMES DIRNAMES ...]
 
 ### What does the program do?
 
-The program takes one or more input files of type **"CUE"** sheet and/or folders containing such files and, by default, writes split audio tracks to the same folder as the input files, using `.flac` format by default.
+The program takes one or more input files of type **"CUE"** sheet and/or folders containing such files and, by default, writes split audio tracks to the same folder as the input files using `.flac` output format.
 
 ### How do I specify the input?
 
@@ -70,13 +70,13 @@ Example:
 
 By default, the program will ask the user to make a choice in the case of already existing files. However you can specify a different action using the `-ow` option. The `-ow` option expects one of the following arguments: `ask`, `never`, `always`.
 
-- `ask` Is the default option which will always ASK for a user response for each file to be overwritten or not.
+- `ask` Is the default option which will always ASK for a user response for each file to be overwritten.
 - `never` It will never overwrite files that already exist in the destination path.
 - `always` Force overwrite existing files. Will always overwrite files that already exist in the destination path.
 
 ### Automatically generate audio collection folders
 
-Since the program saves split tracks without creating other folders, using the `-c` option you can define a hierarchy for your audio collection, for example `Artist/Album/Track-number - Title`. This option expects one of the following arguments: `artist+album`, `artist`, `album`
+Since the program saves split tracks without creating other folders, using the `-c` option you can define a hierarchy for your audio collection, for example `Artist/Album/TrackNumber - Title`. This option expects one of the following arguments: `artist+album`, `artist`, `album`
 
 - `artist+album` Creates two more sub-folders with artist and album names in a specified or default destination path.
 - `artist` Creates a single sub-folders with the artist's name in the specified or default destination path.
@@ -84,7 +84,7 @@ Since the program saves split tracks without creating other folders, using the `
 
 ### The `--ffmpeg-cmd` and `--ffprobe-cmd` options 
 
-Each of these options sets the full path to the executable other than the system default. or you can provide the filename available at `$PATH`. By default it is `ffmpeg` and `ffprobe` respectively.
+Each of these options sets the full path to the executable other than the system default. Or you can provide the filename available at `$PATH`. By default it is `ffmpeg` and `ffprobe` respectively.
 
 ### `--ffmpeg-loglevel` option
 
@@ -96,7 +96,7 @@ For the meaning of log levels please see the [FFmpeg documentation](https://ffmp
 This option expects one of the following arguments: `tqdm`, `standard`.
 The progress meter mode is how processing progress is displayed.
 
-- `tqdm` show a progress bar and a few other data in the command line window.
+- `tqdm` show a progress bar and a few other data in the command line output.
 - `standard` shows typical progress with FFmpeg's more or less verbose output messages.
 
 ### `--dry` option
