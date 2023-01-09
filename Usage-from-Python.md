@@ -13,7 +13,7 @@ FFCueSplitter(filename, outputdir='.', collection='',
               progress_meter="standard", dry=False)
 ```
 Parameters meaning
-- ***filename:*** _(str)_ absolute or relative CUE sheet file.
+- ***filename:*** _(str)_ absolute or relative CUE sheet file pathname.
 - ***outputdir:*** _(str)_ absolute or relative pathname to output files, default is `"."`
 - ***collection:*** _(str)_ auto-create additional sub-folders, one of `"artist+album", "artist", "album"`, default is `""` .
 - ***outputformat:*** _(str)_ output format, one of `"wav", "flac", "mp3", "ogg", "copy"`, default is `"flac"` .
