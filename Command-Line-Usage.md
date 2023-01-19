@@ -3,7 +3,7 @@
 ```
 ffcuesplitter -i FILENAMES DIRNAMES [FILENAMES DIRNAMES ...]   
               [-r]   
-              [-f {wav,flac,mp3,ogg,copy}]   
+              [-f {wav,flac,mp3,ogg,opus,copy}]   
               [-o OUTPUTDIR]   
               [-c {artist+album,artist,album}]   
               [-ow {ask,never,always}]   
@@ -54,7 +54,7 @@ Example:
 
 ### Output audio format
 
-The following audio formats are available as arguments using the `-f` option: `wav`, `flac`, `mp3`, `ogg`, `copy`.   
+The following audio formats are available as arguments using the `-f` option: `wav`, `flac`, `mp3`, `ogg`, `opus`, `copy`.   
 The `copy` argument is not actually an audio format but is used to copy the source format without any quality lossless, just fast splitting of the audio tracks.
 
 ### `--ffmpeg-add-params` option
