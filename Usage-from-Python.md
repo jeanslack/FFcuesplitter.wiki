@@ -16,7 +16,7 @@ Parameters meaning
 - ***filename:*** _(str)_ absolute or relative CUE sheet file pathname.
 - ***outputdir:*** _(str)_ absolute or relative pathname to output files, default is `"."`
 - ***collection:*** _(str)_ auto-create additional sub-folders, one of `"artist+album", "artist", "album"`, default is `""` .
-- ***outputformat:*** _(str)_ output format, one of `"wav", "flac", "mp3", "ogg", "copy"`, default is `"flac"` .
+- ***outputformat:*** _(str)_ output format, one of `"wav", "flac", "mp3", "ogg", "opus", "copy"`, default is `"flac"` .
 - ***overwrite:*** _(str)_ overwriting options, one of `"ask", "never", "always"`, default is `"ask"`.
 - ***ffmpeg_cmd:*** _(str)_ an absolute path command of ffmpeg, default is `"ffmpeg"`
 - ***ffmpeg_add_params:*** _(str)_ additionals parameters of FFmpeg (require to be quoted in single quotes), default is `''`.
