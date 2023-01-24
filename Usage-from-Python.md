@@ -66,7 +66,7 @@ with tempfile.TemporaryDirectory(suffix=None, prefix='ffcuesplitter_', dir=None)
         myfile.processing(myfile.arguments[1], myfile.seconds[1]) # Audio track number 2 should be extracted
         myfile.move_files_to_outputdir()
     except (IndexError, FFMpegError) as err:
-        print(err)
+        raise(err)
 ```
 
 Case Two (Another possible implementation)   
