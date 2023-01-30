@@ -13,6 +13,7 @@ ffcuesplitter -i FILENAMES DIRNAMES [FILENAMES DIRNAMES ...]
               [-p {tqdm,standard}]   
               [--ffprobe-cmd URL]   
               [--dry]   
+              [--prg-loglevel]   
               [-h]   
               [--version]   
 ```
@@ -99,10 +100,17 @@ The progress meter mode is how processing progress is displayed.
 - `tqdm` show a progress bar and a few other data in the command line output.
 - `standard` shows typical progress with FFmpeg's more or less verbose output messages.
 
+    > <ins>**Note:**</ins>   
+    > The `tqdm` argument provides slightly different FFmpeg command output from the `standard` argument because it adds the `-progress pipe:1 -nostats -nostdin` parameter to the FFmpeg commands in recipes. Keep this in mind if you intend to use the recipes in your own way.
+
 ### `--dry` option
 
 The `--dry` option perform the dry run with no changes done to filesystem. Only show what would be done.
 You may enjoy using this option to try and see the results of many of the options described above.
+
+### `--prg-loglevel` option
+
+Tracking events to console. It expects one of the following arguments: `debug`, `info`, `warning`, `error`, default is `info`.
 
 ### `-h` and `--version` options
 
