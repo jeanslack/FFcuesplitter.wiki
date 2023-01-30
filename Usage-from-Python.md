@@ -29,7 +29,7 @@ Parameters meaning
 - ***ffmpeg_add_params:*** _(str)_ additionals parameters of FFmpeg (require to be quoted in single quotes), default is `''`.
 - ***ffmpeg_loglevel:*** _(str)_ one of `"error", "warning", "info", "verbose", "debug"`, default is `"info"` .
 - ***ffprobe_cmd:*** _(str)_ an absolute path command of ffprobe, default is `"ffprobe"`.
-- ***progress_meter:*** _(str)_ one of `"tqdm", "standard"`, default is `"standard"`.
+- ***progress_meter:*** _(str)_ one of `"tqdm", "standard"`, default is `"standard"`. The `tqdm` argument provides slightly different FFmpeg command output from the `standard` argument because it adds the `-progress pipe:1 -nostats -nostdin` parameter to the FFmpeg commands in recipes. Keep this in mind if you intend to use the recipes in your own way.
 - ***dry:*** _(bool)_ with `True`, perform the dry run with no changes done to filesystem.
 - ***prg_loglevel:*** _(str)_ program loglevel to tracking events to console. One of `"debug", "info", "warning", "error"`, default is `"info"`.
 
