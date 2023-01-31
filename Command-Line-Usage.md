@@ -13,7 +13,7 @@ ffcuesplitter -i FILENAMES DIRNAMES [FILENAMES DIRNAMES ...]
               [-p {tqdm,standard}]   
               [--ffprobe-cmd URL]   
               [--dry]   
-              [--prg-loglevel]   
+              [--prg-loglevel {error,warning,info,debug}]   
               [-h]   
               [--version]   
 ```
@@ -21,37 +21,37 @@ ffcuesplitter -i FILENAMES DIRNAMES [FILENAMES DIRNAMES ...]
 
 ### What does the program do?
 
-The program takes one or more input files of type **"CUE"** sheet and/or folders containing such files and, by default, writes split audio tracks to the same folder as the input files using `.flac` output format.
+The program takes one or more input files of type **"CUE"** sheet and/or directories containing such files and, by default, writes split audio tracks to the same directory as the input files using `.flac` output format.
 
 ### How do I specify the input?
 
-Just give the `-i` option and pass one or more input files or folders to the program as arguments separated by a space from each other, for example:   
+Just give the `-i` option and pass one or more input files or directories to the program as arguments separated by a space from each other, for example:   
 
 just a file
 
 `ffcuesplitter -i 'file1.cue'`
 
-just a folder
+just a directory
 
-`ffcuesplitter -i '/my/folder1'`
+`ffcuesplitter -i '/my/directory1'`
 
 mixed
 
-`ffcuesplitter -i 'file1.cue' '/my/folder1' 'my/folder2' 'file2.cue' ...`
+`ffcuesplitter -i 'file1.cue' '/my/directory1' 'my/directory2' 'file2.cue' ...`
 
 ### Well how can I process a bunch of cue files at once?
 
-If you have many cue files in multiple folders on your file system, then just pass them as an argument to the `-i` option.
-If instead all your cue files are cataloged in various sub-folders you should use the procedure above but using the `-r` option.
-The `-r` option works recursively with directories only and expect no arguments. It is used to search for CUE sheet files based on the `.cue` suffix in all sub-folders starting from a base folder (called root folder). A base folder it is the one you passed as an argument to the `-i` option. If you didn't passed at least a folder as argument this option will simply do nothing.
+If you have many cue files in multiple directories on your file system, then just pass them as an argument to the `-i` option.
+If instead all your cue files are cataloged in various sub-directories you should use the procedure above but using the `-r` option.
+The `-r` option works recursively with directories only and expect no arguments. It is used to search for CUE sheet files based on the `.cue` suffix in all sub-directories starting from a base directory (called root directory). A base directory it is the one you passed as an argument to the `-i` option. If you didn't passed at least a directory as argument this option will simply do nothing.
 
 ### How do I specify the output?
 
-You can specify a single output folder for all input files processed with the `-o` option. If you specify a folder that doesn't exist yet, it will be created automatically. If no `-o` option is specified, the output files will be written to the default output folder, the same as input file(s).
+You can specify a single output directory for all input files processed with the `-o` option. If you specify a directory that doesn't exist yet, it will be created automatically. If no `-o` option is specified, the output files will be written to the default output directory, the same as input file(s).
 
 Example:
 
-`ffcuesplitter -i 'file1.cue' -o '/My/new/folder'`
+`ffcuesplitter -i 'file1.cue' -o '/My/new/directory'`
 
 ### Output audio format
 
@@ -75,13 +75,13 @@ By default, the program will ask the user to make a choice in the case of alread
 - `never` It will never overwrite files that already exist in the destination path.
 - `always` Force overwrite existing files. Will always overwrite files that already exist in the destination path.
 
-### Automatically generate audio collection folders
+### Automatically generate audio collection directories
 
-Since the program saves split tracks without creating other folders, using the `-c` option you can define a hierarchy for your audio collection, for example `Artist/Album/TrackNumber - Title`. This option expects one of the following arguments: `artist+album`, `artist`, `album`
+Since the program saves split tracks without creating other directories, using the `-c` option you can define a hierarchy for your audio collection, for example `Artist/Album/TrackNumber - Title`. This option expects one of the following arguments: `artist+album`, `artist`, `album`
 
-- `artist+album` Creates two more sub-folders with artist and album names in a specified or default destination path.
-- `artist` Creates a single sub-folders with the artist's name in the specified or default destination path.
-- `album` Creates a single sub-folders with the album name in the specified or default destination path.
+- `artist+album` Creates two more sub-directories with artist and album names in a specified or default destination path.
+- `artist` Creates a single sub-directories with the artist's name in the specified or default destination path.
+- `album` Creates a single sub-directories with the album name in the specified or default destination path.
 
 ### The `--ffmpeg-cmd` and `--ffprobe-cmd` options 
 
