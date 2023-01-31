@@ -35,7 +35,7 @@ Parameters meaning
 
 ----   
 
-> Here we will use the sample .cue files in the sources directory [tests](https://github.com/jeanslack/FFcuesplitter/tree/main/tests). To get the results of the following examples correctly make sure you open the Python console inside the source directory. 
+> Here we will use the sample [.cue files](https://github.com/jeanslack/FFcuesplitter/tree/main/tests) inside the sources directory. To get the same results of the following examples correctly make sure you open the Python console inside the source directory. 
 
 ## Using FFCueSplitter class
 
