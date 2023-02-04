@@ -1,24 +1,18 @@
-# How to use FFcuesplitter in your Python program.
+# Using FFcuesplitter in your Python program 
+### Updated for version 1.0.21
 
 ## Available classes 
-- `FFCueSplitter()` Useful for obtaining information and ready-to-use recipes.
-- `FileSystemOperations()` Useful for automating splitting processes.
-
-The arguments passed to the constructors of these classes are exactly the same. The `FileSystemOperations` class is a subclass of `FFCueSplitter` which inherits from the base class `FFMpeg`. See below.
-
-```python
-FFCueSplitter(filename, outputdir='.', collection='', 
-              outputformat='flac', overwrite='ask', ffmpeg_cmd='ffmpeg', 
-              ffmpeg_loglevel='info', ffprobe_cmd='ffprobe', ffmpeg_add_params='', 
-              progress_meter='standard', dry=False, prg_loglevel='info')
-```
+- `FFCueSplitter` Useful for obtaining information and ready-to-use recipes.
+- `FileSystemOperations` For automating splitting processes.
+- `DataArgs` Object to passing ffcuesplitter arguments (new in version 1.0.21).
 
 ```python
-FileSystemOperations(filename, outputdir='.', collection='', 
-                     outputformat='flac', overwrite='ask', ffmpeg_cmd='ffmpeg', 
-                     ffmpeg_loglevel='info', ffprobe_cmd='ffprobe', ffmpeg_add_params='', 
-                     progress_meter='standard', dry=False, prg_loglevel='info')
+DataArgs(filename, outputdir='.', collection='', 
+         outputformat='flac', overwrite='ask', ffmpeg_cmd='ffmpeg', 
+         ffmpeg_loglevel='info', ffprobe_cmd='ffprobe', ffmpeg_add_params='', 
+         progress_meter='standard', dry=False, prg_loglevel='info')
 ```
+
 Parameters meaning
 - ***filename:*** _(str)_ absolute or relative CUE sheet file pathname.
 - ***outputdir:*** _(str)_ absolute or relative pathname to output files, default is `"."`
@@ -40,14 +34,18 @@ Parameters meaning
 ## Using FFCueSplitter class
 
 ```python
->>> from ffcuesplitter.cuesplitter import FFCueSplitter
+>>> from ffcuesplitter.cuesplitter import FFCueSplitter, DataArgs
 ```
 _For more details, type_ `help(FFCueSplitter)`     
 
 ```python
->>> getdata = FFCueSplitter("tests/Three Samples_ASCII.cue", dry=True)
->>> getdata.open_cuefile()  # you need to open the cue file first.
->>> getdata.audiotracks  # get audio tracks list taken from the cue file.
+>>> argsdata = DataArgs("tests/Three Samples_ASCII.cue", dry=True)
+>>> getdata = FFCueSplitter(**argsdata.asdict())
+>>> tracks = getdata.audiotracks
+>>> tracks
+```
+Output:   
+```
 [{'FILE': 'Three Samples.flac', 'ALBUM': 'Sox - Three samples', 'PERFORMER': 'Sox the genius', 'DATE': '2021', 
 'GENRE': 'Noise', 'COMMENT': 'Just a little bit of noise generated with sox', 'TITLE': '300 Hz', 'TRACK_NUM': '1', 
 'INDEX 01': '00:00:00', 'START': 0, 'END': 88200, 'DURATION': 2.0}, {'FILE': 'Three Samples.flac', 'ALBUM': 'Sox - Three samples',
@@ -56,10 +54,13 @@ _For more details, type_ `help(FFCueSplitter)`
 {'FILE': 'Three Samples.flac', 'ALBUM': 'Sox - Three samples', 'PERFORMER': 'Sox the genius', 'DATE': '2021', 'GENRE': 'Noise', 
 'COMMENT': 'Just a little bit of noise generated with sox', 'TITLE': '500 Hz', 'TRACK_NUM': '3', 'INDEX 01': '00:04:00', 
 'START': 176400, 'DURATION': 2.0}]
->>> getdata.cue.meta.data  # get CD info
-{'ALBUM': 'Sox - Three samples', 'PERFORMER': 'Sox the genius', 'DATE': '2021', 
-'GENRE': 'Noise', 'COMMENT': 'Just a little bit of noise generated with sox'}
->>> getdata.commandargs()  # get FFmpeg command/arguments recipes.
+```
+
+```python
+>>> getdata.commandargs(tracks)
+```
+Output:   
+```
 {'recipes': [('"ffmpeg"  -loglevel info  -i "tests/Three Samples.flac" -ss 0.0 -to 2.0 -metadata ARTIST="Sox the genius" 
 -metadata ALBUM="Sox - Three samples" -metadata TITLE="300 Hz" -metadata TRACK="1/3" -metadata DISCNUMBER="" -metadata GENRE="Noise" 
 -metadata DATE="2021" -metadata COMMENT="Just a little bit of noise generated with sox" -metadata DISCID="" -c:a flac -ar 44100  -y 
@@ -73,15 +74,26 @@ _For more details, type_ `help(FFCueSplitter)`
  {'duration': 2.0, 'titletrack': '03 - 500 Hz.flac'})]}
 ```
 
+```python
+>>> getdata.cue.meta.data  # get CD info
+```
+Output:   
+```
+{'ALBUM': 'Sox - Three samples', 'PERFORMER': 'Sox the genius', 'DATE': '2021', 
+'GENRE': 'Noise', 'COMMENT': 'Just a little bit of noise generated with sox'}
+```
+
 ## Using FileSystemOperations class
 
 ```python
 >>> from ffcuesplitter.user_service import FileSystemOperations
+>>> from ffcuesplitter.cuesplitter import DataArgs
 ```
 _For more details, type_ `help(FileSystemOperations)` 
 
 ```python
->>> split = FileSystemOperations("tests/Three Samples_ASCII.cue")
+>>> argsdata = DataArgs("tests/Three Samples_ASCII.cue")
+>>> split = FileSystemOperations(**argsdata.asdict())
 >>> if split.kwargs['dry']:
 >>>     split.dry_run_mode()
 >>> else:
