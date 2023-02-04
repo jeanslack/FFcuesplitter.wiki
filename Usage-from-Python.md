@@ -6,7 +6,7 @@
 - [FFCueSplitter](https://github.com/jeanslack/FFcuesplitter/wiki/Usage-from-Python/#using-ffcuesplitter-class) Useful for obtaining information and ready-to-use recipes.
 - [FileSystemOperations](https://github.com/jeanslack/FFcuesplitter/wiki/Usage-from-Python/#using-filesystemoperations-class) For automating splitting processes.
 
-## Using DataArgs class
+## Using _DataArgs_ class
 
 Possible constructor:
 
@@ -17,11 +17,11 @@ DataArgs(filename, outputdir='.', collection='',
          progress_meter='standard', dry=False, prg_loglevel='info')
 ```
 
-The DataArgs class is a convenient intermediary class that should be used for passing arguments to the `FFCueSplitter` and `FileSystemOperations` classes. The asdict() method of this class returns an object of type dict which should be used as a **kwargs argument on other classes. See in the following examples how to use this class.
+The DataArgs class is a convenient intermediary class that should be used for passing arguments to the `FFCueSplitter` and `FileSystemOperations` classes. The `asdict()` method of this class returns an object of type `dict` which should be used as a `**kwargs` argument on other classes. See in the examples below how to use this class.
 
-Parameters meaning
+## Parameters meaning
 - ***filename:*** _(str)_ absolute or relative CUE sheet file pathname.
-- ***outputdir:*** _(str)_ absolute or relative pathname to output files, default is `"."`
+- ***outputdir:*** _(str)_ absolute or relative pathname to output files, default is `"."`, the same as file pathname.
 - ***collection:*** _(str)_ adds audio collection sub-dirctories, one of `"artist+album", "artist", "album"`, default is `""` .
 - ***outputformat:*** _(str)_ output format, one of `"wav", "flac", "mp3", "ogg", "opus", "copy"`, default is `"flac"` .
 - ***overwrite:*** _(str)_ overwriting options, one of `"ask", "never", "always"`, default is `"ask"`.
@@ -35,9 +35,9 @@ Parameters meaning
 
 ----   
 
-> Here we will use the sample [.cue files](https://github.com/jeanslack/FFcuesplitter/tree/main/tests) inside the sources directory. To get the same results of the following examples correctly make sure you open the Python console inside the source directory. 
+> In the following examples we will use the sample file  [Three Samples_ASCII.cue](https://github.com/jeanslack/FFcuesplitter/tree/main/tests) inside the sources directory. To get the same results when trying the following examples yourself, be sure to open the Python console inside the source directory. 
 
-## Using FFCueSplitter class
+## Using _FFCueSplitter_ class
 
 The FFCueSplitter class was designed for retrieving essential data related to audio track splitting. The data obtained can be used for GUI development or for other use cases even in different programming languages.
 
@@ -87,8 +87,7 @@ Output:
 ```
 Output:   
 ```
-{'ALBUM': 'Sox - Three samples', 'PERFORMER': 'Sox the genius', 'DATE': '2021', 
-'GENRE': 'Noise', 'COMMENT': 'Just a little bit of noise generated with sox'}
+{'ALBUM': 'Sox - Three samples', 'PERFORMER': 'Sox the genius', 'DATE': '2021', 'GENRE': 'Noise', 'COMMENT': 'Just a little bit of noise generated with sox'}
 ```
 
 ```python
@@ -101,7 +100,7 @@ Output:
 [{'streams': [{'index': 0, 'codec_name': 'flac', 'codec_long_name': 'FLAC (Free Lossless Audio Codec)', 'codec_type': 'audio', 'codec_time_base': '1/44100', 'codec_tag_string': '[0][0][0][0]', 'codec_tag': '0x0000', 'sample_fmt': 's16', 'sample_rate': '44100', 'channels': 1, 'channel_layout': 'mono', 'bits_per_sample': 0, 'r_frame_rate': '0/0', 'avg_frame_rate': '0/0', 'time_base': '1/44100', 'start_pts': 0, 'start_time': '0.000000', 'duration_ts': 264600, 'duration': '6.000000', 'bits_per_raw_sample': '16', 'disposition': {'default': 0, 'dub': 0, 'original': 0, 'comment': 0, 'lyrics': 0, 'karaoke': 0, 'forced': 0, 'hearing_impaired': 0, 'visual_impaired': 0, 'clean_effects': 0, 'attached_pic': 0, 'timed_thumbnails': 0}}], 'format': {'filename': 'Three Samples.flac', 'nb_streams': 1, 'nb_programs': 0, 'format_name': 'flac', 'format_long_name': 'raw FLAC', 'start_time': '0.000000', 'duration': '6.000000', 'size': '94480', 'bit_rate': '125973', 'probe_score': 100, 'tags': {'encoder': 'Lavf58.45.100'}}}]
 ```
 
-## Using FileSystemOperations class
+## Using _FileSystemOperations_ class
 
 This class represents a control interface designed for splitting audio tracks. It can be used to extend control functions on the Python console or via Python scripts that implement the command line, but it is NOT suitable for graphical interfaces at all. It implements a convenient interface for file system operations, such as overwrite checking functionality for file destinations, writing files in a temporary context, move files from temporary directory to output directory. There is also a specific method for dry mode. 
 
