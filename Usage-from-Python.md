@@ -8,9 +8,11 @@
 
 ## _DataArgs_
 
-Possible constructor:
+Possible constructors:
 
 ```python
+DataArgs(filename) 
+
 DataArgs(filename, outputdir='.', collection='', 
          outputformat='flac', overwrite='ask', ffmpeg_cmd='ffmpeg', 
          ffmpeg_loglevel='info', ffprobe_cmd='ffprobe', ffmpeg_add_params='', 
