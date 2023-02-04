@@ -25,7 +25,7 @@ The program takes one or more input files of type **"CUE"** sheet and/or directo
 
 ### How do I specify the input?
 
-Just give the `-i` option and pass one or more input files or directories to the program as arguments separated by a space from each other, for example:   
+Just give the `-i` option and pass one or more input files or directories to the program as arguments separated by spaces from each other, for example:   
 
 just a file
 
@@ -56,7 +56,7 @@ Example:
 ### Output audio format
 
 The following audio formats are available as arguments using the `-f` option: `wav`, `flac`, `mp3`, `ogg`, `opus`, `copy`.   
-The `copy` argument is not actually an audio format but is used to copy the source format without any quality lossless, just fast splitting of the audio tracks.
+The `copy` argument is not actually an audio format but is used to copy the source format without any quality lossless, just fast splitting of the audio tracks without re-encoding.
 
 ### `--ffmpeg-add-params` option
 
