@@ -30,11 +30,11 @@ The FFCueSplitter class was designed for retrieving essential data related to au
 Possible constructors (see [Arguments](https://github.com/jeanslack/FFcuesplitter/wiki/Usage-from-Python/#arguments)):
 
 ```python
-FFCueSplitter(filename) 
+FFCueSplitter(filename='filename') 
 
 FFCueSplitter(**kwargs) 
 
-FFCueSplitter(filename, outputdir='.', collection='', 
+FFCueSplitter(filename='filename', outputdir='.', collection='', 
               outputformat='flac', overwrite='ask', ffmpeg_cmd='ffmpeg', 
               ffmpeg_loglevel='info', ffprobe_cmd='ffprobe', ffmpeg_add_params='', 
               progress_meter='standard', dry=False, prg_loglevel='info')
@@ -106,11 +106,11 @@ This class represents a control interface designed for splitting audio tracks. I
 Possible constructors (see [Arguments](https://github.com/jeanslack/FFcuesplitter/wiki/Usage-from-Python/#arguments)):
 
 ```python
-FileSystemOperations(filename) 
+FileSystemOperations(filename='filename') 
 
 FileSystemOperations(**kwargs) 
 
-FileSystemOperations(filename, outputdir='.', collection='', 
+FileSystemOperations(filename='filename', outputdir='.', collection='', 
                      outputformat='flac', overwrite='ask', ffmpeg_cmd='ffmpeg', 
                      ffmpeg_loglevel='info', ffprobe_cmd='ffprobe', ffmpeg_add_params='', 
                      progress_meter='standard', dry=False, prg_loglevel='info')
@@ -124,7 +124,7 @@ Examples:
 _For more details, type_ `help(FileSystemOperations)` 
 
 ```python
->>> split = FileSystemOperations("tests/Three Samples_ASCII.cue")
+>>> split = FileSystemOperations(filename="tests/Three Samples_ASCII.cue")
 >>> if split.kwargs['dry']:
 >>>     split.dry_run_mode()
 >>> else:
