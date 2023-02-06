@@ -1,27 +1,11 @@
 # Using FFcuesplitter in your Python program 
-### Updated for version 1.0.21
+### Updated for version 1.0.22
 
 ## Available classes 
-- [DataArgs](https://github.com/jeanslack/FFcuesplitter/wiki/Usage-from-Python/#dataargs) Object to passing ffcuesplitter arguments (new in version 1.0.21).
 - [FFCueSplitter](https://github.com/jeanslack/FFcuesplitter/wiki/Usage-from-Python/#ffcuesplitter) Useful for obtaining information and ready-to-use recipes.
 - [FileSystemOperations](https://github.com/jeanslack/FFcuesplitter/wiki/Usage-from-Python/#filesystemoperations) For automating splitting processes.
 
-## _DataArgs_
-
-Possible constructors:
-
-```python
-DataArgs(filename) 
-
-DataArgs(filename, outputdir='.', collection='', 
-         outputformat='flac', overwrite='ask', ffmpeg_cmd='ffmpeg', 
-         ffmpeg_loglevel='info', ffprobe_cmd='ffprobe', ffmpeg_add_params='', 
-         progress_meter='standard', dry=False, prg_loglevel='info')
-```
-
-The DataArgs class is a convenient intermediary class that should be used for passing arguments to the `FFCueSplitter` and `FileSystemOperations` classes. The `asdict()` method of this class returns an object of type `dict` which should be used as a `**kwargs` argument on other classes. See in the examples below how to use this class.
-
-## Parameters meaning
+## Arguments
 - ***filename:*** _(str)_ absolute or relative CUE sheet file pathname.
 - ***outputdir:*** _(str)_ absolute or relative pathname to output files, default is `"."`, the same as file pathname.
 - ***collection:*** _(str)_ adds audio collection sub-dirctories, one of `"artist+album", "artist", "album"`, default is `""` .
@@ -43,14 +27,27 @@ The DataArgs class is a convenient intermediary class that should be used for pa
 
 The FFCueSplitter class was designed for retrieving essential data related to audio track splitting. The data obtained can be used for GUI development or for other use cases even in different programming languages.
 
-```python
->>> from ffcuesplitter.cuesplitter import FFCueSplitter, DataArgs
-```
-_For more details, type_ `help(FFCueSplitter)`     
+Possible constructors (see [Arguments](https://github.com/jeanslack/FFcuesplitter/wiki/Usage-from-Python/#arguments)):
 
 ```python
->>> argsdata = DataArgs("tests/Three Samples_ASCII.cue", dry=True)
->>> getdata = FFCueSplitter(**argsdata.asdict())
+FFCueSplitter(filename) 
+
+FFCueSplitter(**kwargs) 
+
+FFCueSplitter(filename, outputdir='.', collection='', 
+              outputformat='flac', overwrite='ask', ffmpeg_cmd='ffmpeg', 
+              ffmpeg_loglevel='info', ffprobe_cmd='ffprobe', ffmpeg_add_params='', 
+              progress_meter='standard', dry=False, prg_loglevel='info')
+```
+Examples: 
+
+```python
+>>> from ffcuesplitter.cuesplitter import FFCueSplitter
+```
+_For more details, type_ `help(FFCueSplitter)`    
+
+```python
+>>> getdata = FFCueSplitter("tests/Three Samples_ASCII.cue", dry=True)
 >>> tracks = getdata.audiotracks
 >>> tracks
 ```
@@ -106,15 +103,28 @@ Output:
 
 This class represents a control interface designed for splitting audio tracks. It can be used to extend control functions on the Python console or via Python scripts that implement the command line, but it is NOT suitable for graphical interfaces at all. It implements a convenient interface for file system operations, such as overwrite checking functionality for file destinations, writing files in a temporary context, move files from temporary directory to output directory. There is also a specific method for dry mode. 
 
+Possible constructors (see [Arguments](https://github.com/jeanslack/FFcuesplitter/wiki/Usage-from-Python/#arguments)):
+
+```python
+FileSystemOperations(filename) 
+
+FileSystemOperations(**kwargs) 
+
+FileSystemOperations(filename, outputdir='.', collection='', 
+                     outputformat='flac', overwrite='ask', ffmpeg_cmd='ffmpeg', 
+                     ffmpeg_loglevel='info', ffprobe_cmd='ffprobe', ffmpeg_add_params='', 
+                     progress_meter='standard', dry=False, prg_loglevel='info')
+```
+Examples: 
+
+
 ```python
 >>> from ffcuesplitter.user_service import FileSystemOperations
->>> from ffcuesplitter.cuesplitter import DataArgs
 ```
 _For more details, type_ `help(FileSystemOperations)` 
 
 ```python
->>> argsdata = DataArgs("tests/Three Samples_ASCII.cue")
->>> split = FileSystemOperations(**argsdata.asdict())
+>>> split = FileSystemOperations("tests/Three Samples_ASCII.cue")
 >>> if split.kwargs['dry']:
 >>>     split.dry_run_mode()
 >>> else:
