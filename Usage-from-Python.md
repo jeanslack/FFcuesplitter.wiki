@@ -25,7 +25,7 @@
 
 ## _FFCueSplitter_
 
-The FFCueSplitter class was designed for retrieving essential data related to audio track splitting. The data obtained can be used for GUI development or for other use cases even in different programming languages.
+The FFCueSplitter class was designed for retrieving essential data related to audio track splitting. The data obtained can be used by other applications.
 
 Possible constructors (see [Arguments](https://github.com/jeanslack/FFcuesplitter/wiki/Usage-from-Python/#arguments)):
 
