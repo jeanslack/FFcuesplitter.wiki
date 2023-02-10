@@ -47,7 +47,7 @@ Examples:
 _For more details, type_ `help(FFCueSplitter)`    
 
 ```python
->>> getdata = FFCueSplitter("tests/Three Samples_ASCII.cue", dry=True)
+>>> getdata = FFCueSplitter(filename="tests/Three Samples_ASCII.cue", dry=True)
 >>> tracks = getdata.audiotracks
 >>> tracks
 ```
