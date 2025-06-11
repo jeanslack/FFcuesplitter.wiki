@@ -3,13 +3,14 @@
 ```
 ffcuesplitter -i FILENAMES DIRNAMES [FILENAMES DIRNAMES ...]   
               [-r]   
-              [-f {wav,flac,mp3,ogg,opus,copy}]   
-              [-o OUTPUTDIR]   
+              [-f {wav,flac,mp3,ogg,opus}]   
+              [-o OUTPUTDIR] 
+              [-del]  
               [-c {artist+album,artist,album}]   
               [-ow {ask,never,always}]   
               [--ffmpeg-cmd URL]   
               [--ffmpeg-loglevel {error,warning,info,verbose,debug}]   
-              [--ffmpeg-add-params 'parameters']   
+              [--ffmpeg-add-params='parameters']   
               [-p {tqdm,standard}]   
               [--ffprobe-cmd URL]   
               [--dry]   
@@ -21,7 +22,7 @@ ffcuesplitter -i FILENAMES DIRNAMES [FILENAMES DIRNAMES ...]
 
 ### What does the program do?
 
-The program takes one or more input files of type **"CUE"** sheet and/or directories containing such files and, by default, writes split audio tracks to the same directory as the input files using `.flac` output format.
+The program takes one or more input files of type **"CUE"** sheet and/or directories containing such files and, by default, writes split audio tracks to the same directory as the input files using `.flac` output format (default).
 
 ### How do I specify the input?
 
@@ -53,19 +54,13 @@ Example:
 
 `ffcuesplitter -i 'file1.cue' -o '/My/new/directory'`
 
-### Output audio format
+### Automatically generate audio collection directories
 
-The following audio formats are available as arguments using the `-f` option: `wav`, `flac`, `mp3`, `ogg`, `opus`, `copy`.   
-The `copy` argument is not actually an audio format but is used to copy the source format without any quality lossless, just fast splitting of the audio tracks without re-encoding.
+Since the program saves split tracks without creating other directories, using the `-c` option you can define a hierarchy for your audio collection, for example `Artist/Album/TrackNumber - Title`. This option expects one of the following arguments: `artist+album`, `artist`, `album`
 
-### `--ffmpeg-add-params` option
-
-The `--ffmpeg-add-params` option allows you to add your own parameters to the ffmpeg command line, as codec quality, etc. Note, all
-additional parameters must be quoted.
-
-Example:
-
-`ffcuesplitter -i 'file1.cue' -f mp3 --ffmpeg-add-params '-b:a 320k'`
+- `artist+album` Creates two more sub-directories with artist and album names in a specified or default destination path.
+- `artist` Creates a single sub-directories with the artist's name in the specified or default destination path.
+- `album` Creates a single sub-directories with the album name in the specified or default destination path.
 
 ### Overwrite existing files
 
@@ -75,13 +70,26 @@ By default, the program will ask the user to make a choice in the case of alread
 - `never` It will never overwrite files that already exist in the destination path.
 - `always` Force overwrite existing files. Will always overwrite files that already exist in the destination path.
 
-### Automatically generate audio collection directories
+### Can I remove the source files?
 
-Since the program saves split tracks without creating other directories, using the `-c` option you can define a hierarchy for your audio collection, for example `Artist/Album/TrackNumber - Title`. This option expects one of the following arguments: `artist+album`, `artist`, `album`
+The source files, i.e. the CUE file and the associated audio file, can only be permanently removed after the new split audio tracks have been successfully created. To schedule the removal of the source files simply use the `-del` or `--del-orig-files` option.   
+**Do this at your own risk.**
 
-- `artist+album` Creates two more sub-directories with artist and album names in a specified or default destination path.
-- `artist` Creates a single sub-directories with the artist's name in the specified or default destination path.
-- `album` Creates a single sub-directories with the album name in the specified or default destination path.
+### Output audio format
+
+The following audio formats are available using the `-f` option: `wav`, `flac`, `mp3`, `ogg`, `opus`.   
+If you want to copy the codec and audio format of the source files without re-encoding to preserving the audio quality and speeding up the splitting operation, try to pass the `-c copy` flag to the FFmpeg command line. To do this, use the [--ffmpeg-add-params](https://github.com/jeanslack/FFcuesplitter/wiki/Command-Line-Usage#--ffmpeg-add-params-option) option described below. 
+
+### `--ffmpeg-add-params` option
+
+This option allows you to add custom parameters to the ffmpeg command line, such as codec quality, audio bitrate, etc.   
+**Important:** The additional parameters string must be delimited by an equals sign and enclosed in single quotes.
+
+Example:
+
+`ffcuesplitter -i 'file1.cue' -f mp3 --ffmpeg-add-params='-b:a 320k'`
+
+> Note the equal sign (=) between the option and the quoted parameters.
 
 ### The `--ffmpeg-cmd` and `--ffprobe-cmd` options 
 
