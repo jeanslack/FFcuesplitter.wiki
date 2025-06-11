@@ -8,6 +8,7 @@
 ## Arguments
 - ***filename:*** _(str)_ absolute or relative CUE sheet file pathname.
 - ***outputdir:*** _(str)_ absolute or relative pathname to output files, default is `"."`, the same as file pathname.
+- ***del_orig_files:*** _(bool)_ On `True`, schedule the removal of source files after a successful conversion. Default is `False`.
 - ***collection:*** _(str)_ adds audio collection sub-dirctories, one of `"artist+album", "artist", "album"`, default is `""` .
 - ***outputformat:*** _(str)_ output format, one of `"wav", "flac", "mp3", "ogg", "opus", "copy"`, default is `"flac"` .
 - ***overwrite:*** _(str)_ overwriting options, one of `"ask", "never", "always"`, default is `"ask"`.
@@ -37,7 +38,8 @@ FFCueSplitter(**kwargs)
 FFCueSplitter(filename='filename', outputdir='.', collection='', 
               outputformat='flac', overwrite='ask', ffmpeg_cmd='ffmpeg', 
               ffmpeg_loglevel='info', ffprobe_cmd='ffprobe', ffmpeg_add_params='', 
-              progress_meter='standard', dry=False, prg_loglevel='info')
+              progress_meter='standard', dry=False, prg_loglevel='info',
+              del_orig_files=False)
 ```
 Examples: 
 
@@ -53,14 +55,7 @@ _For more details, type_ `help(FFCueSplitter)`
 ```
 Output:   
 ```
-[{'FILE': 'Three Samples.flac', 'ALBUM': 'Sox - Three samples', 'PERFORMER': 'Sox the genius', 'DATE': '2021', 
-'GENRE': 'Noise', 'COMMENT': 'Just a little bit of noise generated with sox', 'TITLE': '300 Hz', 'TRACK_NUM': '1', 
-'INDEX 01': '00:00:00', 'START': 0, 'END': 88200, 'DURATION': 2.0}, {'FILE': 'Three Samples.flac', 'ALBUM': 'Sox - Three samples',
-'PERFORMER': 'Sox the genius', 'DATE': '2021', 'GENRE': 'Noise', 'COMMENT': 'Just a little bit of noise generated with sox',
-'TITLE': '400 Hz', 'TRACK_NUM': '2', 'INDEX 01': '00:02:00', 'START': 88200, 'END': 176400, 'DURATION': 2.0}, 
-{'FILE': 'Three Samples.flac', 'ALBUM': 'Sox - Three samples', 'PERFORMER': 'Sox the genius', 'DATE': '2021', 'GENRE': 'Noise', 
-'COMMENT': 'Just a little bit of noise generated with sox', 'TITLE': '500 Hz', 'TRACK_NUM': '3', 'INDEX 01': '00:04:00', 
-'START': 176400, 'DURATION': 2.0}]
+[{'FILE': 'Three Samples.flac', 'ALBUM': 'Sox - Three samples', 'PERFORMER': 'Sox the genius', 'DATE': '2021', 'GENRE': 'Noise', 'COMMENT': 'Just a little bit of noise generated with sox', 'TITLE': '300 Hz', 'TRACK_NUM': '1', 'INDEX 01': '00:00:00', 'FILE_TITLE': '300 Hz', 'START': 0, 'END': 88200, 'DURATION': 2.0}, {'FILE': 'Three Samples.flac', 'ALBUM': 'Sox - Three samples', 'PERFORMER': 'Sox the genius', 'DATE': '2021', 'GENRE': 'Noise', 'COMMENT': 'Just a little bit of noise generated with sox', 'TITLE': '400 Hz', 'TRACK_NUM': '2', 'INDEX 01': '00:02:00', 'FILE_TITLE': '400 Hz', 'START': 88200, 'END': 176400, 'DURATION': 2.0}, {'FILE': 'Three Samples.flac', 'ALBUM': 'Sox - Three samples', 'PERFORMER': 'Sox the genius', 'DATE': '2021', 'GENRE': 'Noise', 'COMMENT': 'Just a little bit of noise generated with sox', 'TITLE': '500 Hz', 'TRACK_NUM': '3', 'INDEX 01': '00:04:00', 'FILE_TITLE': '500 Hz', 'START': 176400, 'DURATION': 2.0}]
 ```
 
 ```python
@@ -68,17 +63,7 @@ Output:
 ```
 Output:   
 ```
-{'recipes': [('"ffmpeg"  -loglevel info  -i "tests/Three Samples.flac" -ss 0.0 -to 2.0 -metadata ARTIST="Sox the genius" 
--metadata ALBUM="Sox - Three samples" -metadata TITLE="300 Hz" -metadata TRACK="1/3" -metadata DISCNUMBER="" -metadata GENRE="Noise" 
--metadata DATE="2021" -metadata COMMENT="Just a little bit of noise generated with sox" -metadata DISCID="" -c:a flac -ar 44100  -y 
-"./01 - 300 Hz.flac"', {'duration': 2.0, 'titletrack': '01 - 300 Hz.flac'}), ('"ffmpeg"  -loglevel info  -i "tests/Three Samples.flac" 
--ss 2.0 -to 4.0 -metadata ARTIST="Sox the genius" -metadata ALBUM="Sox - Three samples" -metadata TITLE="400 Hz" -metadata TRACK="2/3" 
--metadata DISCNUMBER="" -metadata GENRE="Noise" -metadata DATE="2021" -metadata COMMENT="Just a little bit of noise generated with sox" 
--metadata DISCID="" -c:a flac -ar 44100  -y "./02 - 400 Hz.flac"', {'duration': 2.0, 'titletrack': '02 - 400 Hz.flac'}), 
-('"ffmpeg"  -loglevel info  -i "tests/Three Samples.flac" -ss 4.0 -metadata ARTIST="Sox the genius" -metadata ALBUM="Sox - Three samples"
- -metadata TITLE="500 Hz" -metadata TRACK="3/3" -metadata DISCNUMBER="" -metadata GENRE="Noise" -metadata DATE="2021" 
--metadata COMMENT="Just a little bit of noise generated with sox" -metadata DISCID="" -c:a flac -ar 44100  -y "./03 - 500 Hz.flac"',
- {'duration': 2.0, 'titletrack': '03 - 500 Hz.flac'})]}
+{'recipes': [('"ffmpeg"  -loglevel info  -i "/mnt/hd/Exchange/DEVELOPMENTS/GIT_HUB/FFcuesplitter/tests/Three Samples.flac" -ss 0.0 -to 2.0 -metadata ARTIST="Sox the genius" -metadata ALBUM="Sox - Three samples" -metadata TITLE="300 Hz" -metadata TRACK="1/3" -metadata DISCNUMBER="" -metadata GENRE="Noise" -metadata DATE="2021" -metadata COMMENT="Just a little bit of noise generated with sox" -metadata DISCID="" -c:a flac -ar 44100  -y "./01 - 300 Hz.flac"', {'duration': 2.0, 'titletrack': '01 - 300 Hz.flac'}), ('"ffmpeg"  -loglevel info  -i "/mnt/hd/Exchange/DEVELOPMENTS/GIT_HUB/FFcuesplitter/tests/Three Samples.flac" -ss 2.0 -to 4.0 -metadata ARTIST="Sox the genius" -metadata ALBUM="Sox - Three samples" -metadata TITLE="400 Hz" -metadata TRACK="2/3" -metadata DISCNUMBER="" -metadata GENRE="Noise" -metadata DATE="2021" -metadata COMMENT="Just a little bit of noise generated with sox" -metadata DISCID="" -c:a flac -ar 44100  -y "./02 - 400 Hz.flac"', {'duration': 2.0, 'titletrack': '02 - 400 Hz.flac'}), ('"ffmpeg"  -loglevel info  -i "/mnt/hd/Exchange/DEVELOPMENTS/GIT_HUB/FFcuesplitter/tests/Three Samples.flac" -ss 4.0 -metadata ARTIST="Sox the genius" -metadata ALBUM="Sox - Three samples" -metadata TITLE="500 Hz" -metadata TRACK="3/3" -metadata DISCNUMBER="" -metadata GENRE="Noise" -metadata DATE="2021" -metadata COMMENT="Just a little bit of noise generated with sox" -metadata DISCID="" -c:a flac -ar 44100  -y "./03 - 500 Hz.flac"', {'duration': 2.0, 'titletrack': '03 - 500 Hz.flac'})]}
 ```
 
 ```python
@@ -113,7 +98,8 @@ FileSystemOperations(**kwargs)
 FileSystemOperations(filename='filename', outputdir='.', collection='', 
                      outputformat='flac', overwrite='ask', ffmpeg_cmd='ffmpeg', 
                      ffmpeg_loglevel='info', ffprobe_cmd='ffprobe', ffmpeg_add_params='', 
-                     progress_meter='standard', dry=False, prg_loglevel='info')
+                     progress_meter='standard', dry=False, prg_loglevel='info',
+                     del_orig_files=False)
 ```
 Examples: 
 
