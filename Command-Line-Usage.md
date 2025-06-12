@@ -48,7 +48,7 @@ The `-r` option works recursively with directories only and expect no arguments.
 
 ### How do I specify the output?
 
-You can specify a single output directory for all input files processed with the `-o` option. If you specify a directory that doesn't exist yet, it will be created automatically. If no `-o` option is specified, the output files will be written to the default output directory, the same as input file(s).
+You can specify a single output directory for all split files using the `-o` option. If you specify a directory that doesn't exist yet, it will be created automatically. If no `-o` option is specified, the output files will be written to the default output directory, the same as input file(s).
 
 Example:
 
@@ -56,7 +56,8 @@ Example:
 
 ### Automatically generate audio collection directories
 
-Since the program saves split tracks without creating other directories, using the `-c` option you can define a hierarchy for your audio collection, for example `Artist/Album/TrackNumber - Title`. This option expects one of the following arguments: `artist+album`, `artist`, `album`
+Usually, music album collections are cataloged in sub-directories with the artist and album names. You can do this by using the `-c` option to define a hierarchy for the audio collection, for example: `Artist/Album/TrackNumber - Title` .   
+This option expects one of the following arguments: `artist+album`, `artist`, `album`
 
 - `artist+album` Creates two more sub-directories with artist and album names in a specified or default destination path.
 - `artist` Creates a single sub-directories with the artist's name in the specified or default destination path.
