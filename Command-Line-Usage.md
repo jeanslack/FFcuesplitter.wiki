@@ -6,7 +6,7 @@ ffcuesplitter -i FILENAMES DIRNAMES [FILENAMES DIRNAMES ...]
               [-f {wav,flac,mp3,ogg,opus}]   
               [-o OUTPUTDIR] 
               [-del]  
-              [-c {artist+album,artist,album}]   
+              [-c {author+album,author,album}]   
               [-ow {ask,never,always}]   
               [--ffmpeg-cmd URL]   
               [--ffmpeg-loglevel {error,warning,info,verbose,debug}]   
@@ -56,11 +56,11 @@ Example:
 
 ### Automatically generate audio collection directories
 
-Usually, music album collections are cataloged in sub-directories with the artist and album names. You can do this by using the `-c` option to define a hierarchy for the audio collection, for example: `Artist/Album/TrackNumber - Title` .   
-This option expects one of the following arguments: `artist+album`, `artist`, `album`
+Usually, music album collections are cataloged in sub-directories with the author and album names. You can do this by using the `-c` option to define a hierarchy for the audio collection, for example: `Author/Album/TrackNumber - Title` .   
+This option expects one of the following arguments: `author+album`, `author`, `album`
 
-- `artist+album` Creates two more sub-directories with artist and album names in a specified or default destination path.
-- `artist` Creates a single sub-directories with the artist's name in the specified or default destination path.
+- `author+album` Creates two more sub-directories with author and album names in a specified or default destination path.
+- `author` Creates a single sub-directories with the author's name in the specified or default destination path.
 - `album` Creates a single sub-directories with the album name in the specified or default destination path.
 
 ### Overwrite existing files
