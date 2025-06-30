@@ -8,6 +8,7 @@ ffcuesplitter -i FILENAMES DIRNAMES [FILENAMES DIRNAMES ...]
               [-del]  
               [-c {author+album,author,album}]   
               [-ow {ask,never,always}]   
+              [-ce  CHARACTERS_ENCODING]   
               [--ffmpeg-cmd URL]   
               [--ffmpeg-loglevel {error,warning,info,verbose,debug}]   
               [--ffmpeg-add-params='parameters']   
@@ -80,6 +81,10 @@ The source files, i.e. the CUE file and the associated audio file, can only be p
 
 The following audio formats are available using the `-f` option: `wav`, `flac`, `mp3`, `ogg`, `opus`.   
 If you want to copy the codec and audio format of the source files without re-encoding to preserving the audio quality and speeding up the splitting operation, try to pass the `-c copy` flag to the FFmpeg command line. To do this, use the [--ffmpeg-add-params](https://github.com/jeanslack/FFcuesplitter/wiki/Command-Line-Usage#--ffmpeg-add-params-option) option described below. 
+
+### What if the auto-detected encoding of the CUE file is incorrect?
+
+A typical error is the incorrect display of non-ASCII characters (e.g. **è, à, ç, ì, ò,** etc.). Unfortunately, each character set detector is highly dependent on the amount of content available, and on very small text content it would lead to a higher error margin. To correct this typical error you can use the `-ce` option and type the correct encoding as an argument. By default it is `auto`.
 
 ### `--ffmpeg-add-params` option
 
