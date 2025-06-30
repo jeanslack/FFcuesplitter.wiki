@@ -12,6 +12,7 @@
 - ***collection:*** _(str)_ adds audio collection sub-dirctories, one of `"author+album", "author", "album"`, default is `""` .
 - ***outputformat:*** _(str)_ output format, one of `"wav", "flac", "mp3", "ogg", "opus", "copy"`, default is `"flac"` .
 - ***overwrite:*** _(str)_ overwriting options, one of `"ask", "never", "always"`, default is `"ask"`.
+- ***characters_encoding:*** _(str)_ characters encoding, for instance `"-utf-8", "ascii", "iso-8859-15"` etc, default is `"auto"`.
 - ***ffmpeg_cmd:*** _(str)_ an absolute path command of ffmpeg, default is `"ffmpeg"`
 - ***ffmpeg_add_params:*** _(str)_ additionals parameters of FFmpeg (require to be quoted in single quotes), default is `''`.
 - ***ffmpeg_loglevel:*** _(str)_ one of `"error", "warning", "info", "verbose", "debug"`, default is `"info"` .
@@ -39,7 +40,7 @@ FFCueSplitter(filename='filename', outputdir='.', collection='',
               outputformat='flac', overwrite='ask', ffmpeg_cmd='ffmpeg', 
               ffmpeg_loglevel='info', ffprobe_cmd='ffprobe', ffmpeg_add_params='', 
               progress_meter='standard', dry=False, prg_loglevel='info',
-              del_orig_files=False)
+              del_orig_files=False, characters_encoding='auto')
 ```
 Examples: 
 
@@ -99,7 +100,7 @@ FileSystemOperations(filename='filename', outputdir='.', collection='',
                      outputformat='flac', overwrite='ask', ffmpeg_cmd='ffmpeg', 
                      ffmpeg_loglevel='info', ffprobe_cmd='ffprobe', ffmpeg_add_params='', 
                      progress_meter='standard', dry=False, prg_loglevel='info',
-                     del_orig_files=False)
+                     del_orig_files=False, characters_encoding='auto')
 ```
 Examples: 
 
