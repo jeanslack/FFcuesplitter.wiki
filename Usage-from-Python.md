@@ -63,7 +63,7 @@ Output:
 >>> getdata.commandargs(tracks)
 ```
 > [!IMPORTANT]
-> From v1.1.1, FFmpeg command arguments are now of the list type, instead of the string type used previously.
+> From v1.1.1, FFmpeg command arguments are now `list` objects, instead of the `str` objects used previously.
 
 Output:   
 ```
