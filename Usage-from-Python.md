@@ -18,11 +18,11 @@
 - ***ffmpeg_loglevel:*** _(str)_ one of `"error", "warning", "info", "verbose", "debug"`, default is `"info"` .
 - ***ffprobe_cmd:*** _(str)_ an absolute path command of ffprobe, default is `"ffprobe"`.
 - ***progress_meter:*** _(str)_ one of `"tqdm", "standard"`, default is `"standard"`. Note that `tqdm` argument adds `-progress pipe:1 -nostats -nostdin` parameter to the FFmpeg recipes. Keep this in mind if you intend to use these recipes in your program.
-- ***dry:*** _(bool)_ with `True`, perform the dry run with no changes done to filesystem.
+- ***dry:*** _(bool)_ with `True`, perform the dry run with no changes done to filesystem. From v1.1.1, FFmpeg command arguments are now list objects using `dry=False` (default), str objects using `dry=True`. 
 - ***prg_loglevel:*** _(str)_ program logging level of tracking events to console. One of `"error", "warning", "info", "debug"`, default is `"info"`.
 
 ----   
-
+> [!NOTE]
 > In the following examples we will use the sample file  [Three Samples_ASCII.cue](https://github.com/jeanslack/FFcuesplitter/tree/main/tests) inside the sources directory. To get the same results when trying the following examples yourself, be sure to open the Python console inside the source directory. 
 
 ## _FFCueSplitter_
@@ -63,11 +63,11 @@ Output:
 >>> getdata.commandargs(tracks)
 ```
 > [!IMPORTANT]
-> From v1.1.1, FFmpeg command arguments are now `list` objects, instead of the `str` objects used previously.
+> From v1.1.1, FFmpeg command arguments are now list objects using `dry=False` (default), str objects using `dry=True` as set in this wiki example.
 
 Output:   
 ```
-{'recipes': [(['ffmpeg', '-loglevel', 'info', '-ss', '0.0', '-i', 'tests/Three Samples.flac', '-t', '2.0', '-metadata', 'ARTIST=Sox ASCII', '-metadata', 'ALBUM=Test Samples ASCII', '-metadata', 'TITLE=300 Hz, ASCII', '-metadata', 'TRACK=1/3', '-metadata', 'DISCNUMBER=', '-metadata', 'GENRE=Electronic', '-metadata', 'DATE=2025', '-metadata', 'COMMENT=Just a little bit of frequency generated using Sox library', '-metadata', 'DISCID=', '-c:a', 'flac', '-ar', '44100', '-y', './01 - 300 Hz, ASCII.flac'], {'duration': 2.0, 'titletrack': '01 - 300 Hz, ASCII.flac'}), (['ffmpeg', '-loglevel', 'info', '-ss', '2.0', '-i', 'tests/Three Samples.flac', '-t', '2.0', '-metadata', 'ARTIST=Sox ASCII', '-metadata', 'ALBUM=Test Samples ASCII', '-metadata', 'TITLE=400 Hz, ASCII', '-metadata', 'TRACK=2/3', '-metadata', 'DISCNUMBER=', '-metadata', 'GENRE=Electronic', '-metadata', 'DATE=2025', '-metadata', 'COMMENT=Just a little bit of frequency generated using Sox library', '-metadata', 'DISCID=', '-c:a', 'flac', '-ar', '44100', '-y', './02 - 400 Hz, ASCII.flac'], {'duration': 2.0, 'titletrack': '02 - 400 Hz, ASCII.flac'}), (['ffmpeg', '-loglevel', 'info', '-ss', '4.0', '-i', 'tests/Three Samples.flac', '-metadata', 'ARTIST=Sox ASCII', '-metadata', 'ALBUM=Test Samples ASCII', '-metadata', 'TITLE=500 Hz, ASCII (è, é, ì, ò, à, ç, °)', '-metadata', 'TRACK=3/3', '-metadata', 'DISCNUMBER=', '-metadata', 'GENRE=Electronic', '-metadata', 'DATE=2025', '-metadata', 'COMMENT=Just a little bit of frequency generated using Sox library', '-metadata', 'DISCID=', '-c:a', 'flac', '-ar', '44100', '-y', './03 - 500 Hz, ASCII (è, é, ì, ò, à, ç, °).flac'], {'duration': 2.0, 'titletrack': '03 - 500 Hz, ASCII (è, é, ì, ò, à, ç, °).flac'})]}
+{'recipes': [("ffmpeg -loglevel info -ss 0.0 -i 'tests/Three Samples.flac' -t 2.0 -metadata 'ARTIST=Sox ASCII' -metadata 'ALBUM=Test Samples ASCII' -metadata 'TITLE=300 Hz, ASCII' -metadata TRACK=1/3 -metadata DISCNUMBER= -metadata GENRE=Electronic -metadata DATE=2025 -metadata 'COMMENT=Just a little bit of frequency generated using Sox library' -metadata DISCID= -c:a flac -ar 44100 -y './01 - 300 Hz, ASCII.flac'", {'duration': 2.0, 'titletrack': '01 - 300 Hz, ASCII.flac'}), ("ffmpeg -loglevel info -ss 2.0 -i 'tests/Three Samples.flac' -t 2.0 -metadata 'ARTIST=Sox ASCII' -metadata 'ALBUM=Test Samples ASCII' -metadata 'TITLE=400 Hz, ASCII' -metadata TRACK=2/3 -metadata DISCNUMBER= -metadata GENRE=Electronic -metadata DATE=2025 -metadata 'COMMENT=Just a little bit of frequency generated using Sox library' -metadata DISCID= -c:a flac -ar 44100 -y './02 - 400 Hz, ASCII.flac'", {'duration': 2.0, 'titletrack': '02 - 400 Hz, ASCII.flac'}), ("ffmpeg -loglevel info -ss 4.0 -i 'tests/Three Samples.flac' -metadata 'ARTIST=Sox ASCII' -metadata 'ALBUM=Test Samples ASCII' -metadata 'TITLE=500 Hz, ASCII (è, é, ì, ò, à, ç, °)' -metadata TRACK=3/3 -metadata DISCNUMBER= -metadata GENRE=Electronic -metadata DATE=2025 -metadata 'COMMENT=Just a little bit of frequency generated using Sox library' -metadata DISCID= -c:a flac -ar 44100 -y './03 - 500 Hz, ASCII (è, é, ì, ò, à, ç, °).flac'", {'duration': 2.0, 'titletrack': '03 - 500 Hz, ASCII (è, é, ì, ò, à, ç, °).flac'})]}
 ```
 
 ```python
