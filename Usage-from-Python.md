@@ -18,7 +18,7 @@
 - ***ffmpeg_loglevel:*** _(str)_ one of `"error", "warning", "info", "verbose", "debug"`, default is `"info"` .
 - ***ffprobe_cmd:*** _(str)_ an absolute path command of ffprobe, default is `"ffprobe"`.
 - ***progress_meter:*** _(str)_ one of `"tqdm", "standard"`, default is `"standard"`. Note that `tqdm` argument adds `-progress pipe:1 -nostats -nostdin` parameter to the FFmpeg recipes. Keep this in mind if you intend to use these recipes in your program.
-- ***dry:*** _(bool)_ with `True`, perform the dry run with no changes done to filesystem. From v1.1.1, FFmpeg command arguments are now list objects using `dry=False` (default), str objects using `dry=True`. 
+- ***dry:*** _(bool)_ with `True`, perform the dry run with no changes done to filesystem. From v1.1.1, FFmpeg command arguments are now list objects using `dry=False` (default), str objects using `dry=True`. This will make the resulting output dynamic, depending on its intended use.
 - ***prg_loglevel:*** _(str)_ program logging level of tracking events to console. One of `"error", "warning", "info", "debug"`, default is `"info"`.
 
 ----   
