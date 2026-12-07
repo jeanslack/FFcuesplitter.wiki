@@ -63,7 +63,9 @@ Output:
 >>> getdata.commandargs(tracks)
 ```
 > [!IMPORTANT]
-> From v1.1.1, FFmpeg command arguments are now list objects using `dry=False` (default), str objects using `dry=True` as set in this wiki example.
+> **Update in version 1.1.1**
+>
+> Using `dry=False` (default), the `commandargs` method returns FFmpeg command arguments as a `list` object, whereas it returns them as a `str` object when `dry=True`. This makes the output of this method dynamic and adaptable to the intended use case.
 
 Output:   
 ```
