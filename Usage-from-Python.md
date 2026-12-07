@@ -1,5 +1,5 @@
 # Using FFcuesplitter in your Python program 
-### Updated for version 1.0.22
+### Updated for version 1.1.1
 
 ## Available classes 
 - [FFCueSplitter](https://github.com/jeanslack/FFcuesplitter/wiki/Usage-from-Python/#ffcuesplitter) Useful for obtaining information and ready-to-use recipes.
@@ -62,6 +62,9 @@ Output:
 ```python
 >>> getdata.commandargs(tracks)
 ```
+> [!IMPORTANT]
+> From v1.1.1, FFmpeg command arguments are now of the list type, instead of the string type used previously.
+
 Output:   
 ```
 {'recipes': [(['ffmpeg', '-loglevel', 'info', '-ss', '0.0', '-i', 'tests/Three Samples.flac', '-t', '2.0', '-metadata', 'ARTIST=Sox ASCII', '-metadata', 'ALBUM=Test Samples ASCII', '-metadata', 'TITLE=300 Hz, ASCII', '-metadata', 'TRACK=1/3', '-metadata', 'DISCNUMBER=', '-metadata', 'GENRE=Electronic', '-metadata', 'DATE=2025', '-metadata', 'COMMENT=Just a little bit of frequency generated using Sox library', '-metadata', 'DISCID=', '-c:a', 'flac', '-ar', '44100', '-y', './01 - 300 Hz, ASCII.flac'], {'duration': 2.0, 'titletrack': '01 - 300 Hz, ASCII.flac'}), (['ffmpeg', '-loglevel', 'info', '-ss', '2.0', '-i', 'tests/Three Samples.flac', '-t', '2.0', '-metadata', 'ARTIST=Sox ASCII', '-metadata', 'ALBUM=Test Samples ASCII', '-metadata', 'TITLE=400 Hz, ASCII', '-metadata', 'TRACK=2/3', '-metadata', 'DISCNUMBER=', '-metadata', 'GENRE=Electronic', '-metadata', 'DATE=2025', '-metadata', 'COMMENT=Just a little bit of frequency generated using Sox library', '-metadata', 'DISCID=', '-c:a', 'flac', '-ar', '44100', '-y', './02 - 400 Hz, ASCII.flac'], {'duration': 2.0, 'titletrack': '02 - 400 Hz, ASCII.flac'}), (['ffmpeg', '-loglevel', 'info', '-ss', '4.0', '-i', 'tests/Three Samples.flac', '-metadata', 'ARTIST=Sox ASCII', '-metadata', 'ALBUM=Test Samples ASCII', '-metadata', 'TITLE=500 Hz, ASCII (è, é, ì, ò, à, ç, °)', '-metadata', 'TRACK=3/3', '-metadata', 'DISCNUMBER=', '-metadata', 'GENRE=Electronic', '-metadata', 'DATE=2025', '-metadata', 'COMMENT=Just a little bit of frequency generated using Sox library', '-metadata', 'DISCID=', '-c:a', 'flac', '-ar', '44100', '-y', './03 - 500 Hz, ASCII (è, é, ì, ò, à, ç, °).flac'], {'duration': 2.0, 'titletrack': '03 - 500 Hz, ASCII (è, é, ì, ò, à, ç, °).flac'})]}
