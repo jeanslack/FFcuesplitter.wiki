@@ -1,5 +1,4 @@
 # Using FFcuesplitter in your Python program 
-### Updated for version 1.1.1
 
 ## Available classes 
 - [FFCueSplitter](https://github.com/jeanslack/FFcuesplitter/wiki/Usage-from-Python/#ffcuesplitter) Useful for obtaining information and ready-to-use recipes.
