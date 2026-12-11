@@ -89,13 +89,12 @@ A typical error is the incorrect display of non-ASCII characters (e.g. **è, à,
 ### `--ffmpeg-add-params` option
 
 This option allows you to add custom parameters to the ffmpeg command line, such as codec quality, audio bitrate, etc.   
-**Important:** The additional parameters string must be delimited by an equals sign and enclosed in single quotes.
+> [!IMPORTANT]
+> The additional parameters string must be delimited by an equals sign `=` and enclosed in single quotes `'...'`.
 
 Example:
 
 `ffcuesplitter -i 'file1.cue' -f mp3 --ffmpeg-add-params='-b:a 320k'`
-
-> Note the equal sign (=) between the option and the quoted parameters.
 
 ### The `--ffmpeg-cmd` and `--ffprobe-cmd` options 
 
@@ -113,6 +112,7 @@ The progress meter mode is how processing progress is displayed when running FFm
 - `tqdm` show a progress bar and a few other data in the command line output.
 - `standard` shows typical progress with FFmpeg's more or less verbose output messages.
 
+> [!NOTE]
 > Note that `tqdm` argument  adds `-progress pipe:1 -nostats -nostdin` parameter to the FFmpeg recipes. Keep this in mind if you intend to use the recipes in your own way.
 
 ### `--dry` option
