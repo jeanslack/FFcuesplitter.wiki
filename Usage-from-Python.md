@@ -6,20 +6,21 @@
 - [FileSystemOperations](https://github.com/jeanslack/FFcuesplitter/wiki/Usage-from-Python/#filesystemoperations) For automating splitting processes.
 
 ## Arguments
-- ***filename:*** _(str)_ absolute or relative CUE sheet file pathname.
-- ***outputdir:*** _(str)_ absolute or relative pathname to output files, default is `"."`, the same as file pathname.
-- ***del_orig_files:*** _(bool)_ On `True`, schedule the removal of source files after a successful conversion. Default is `False`.
-- ***collection:*** _(str)_ adds audio collection sub-dirctories, one of `"author+album", "author", "album"`, default is `""` .
-- ***outputformat:*** _(str)_ output format, one of `"wav", "flac", "mp3", "ogg", "opus", "copy"`, default is `"flac"` .
-- ***overwrite:*** _(str)_ overwriting options, one of `"ask", "never", "always"`, default is `"ask"`.
-- ***characters_encoding:*** _(str)_ characters encoding, for instance `"-utf-8", "ascii", "iso-8859-15"` etc, default is `"auto"`.
-- ***ffmpeg_cmd:*** _(str)_ an absolute path command of ffmpeg, default is `"ffmpeg"`
-- ***ffmpeg_add_params:*** _(str)_ additionals parameters of FFmpeg (require to be quoted in single quotes), default is `''`.
-- ***ffmpeg_loglevel:*** _(str)_ one of `"error", "warning", "info", "verbose", "debug"`, default is `"info"` .
-- ***ffprobe_cmd:*** _(str)_ an absolute path command of ffprobe, default is `"ffprobe"`.
-- ***progress_meter:*** _(str)_ one of `"tqdm", "standard"`, default is `"standard"`. Note that `tqdm` argument adds `-progress pipe:1 -nostats -nostdin` parameter to the FFmpeg recipes. Keep this in mind if you intend to use these recipes in your program.
-- ***dry:*** _(bool)_ with `True`, perform the dry run with no changes done to filesystem. From v1.1.1, FFmpeg command arguments are now list objects using `dry=False` (default), str objects using `dry=True`. This will make the resulting output dynamic, depending on its intended use.
-- ***prg_loglevel:*** _(str)_ program logging level of tracking events to console. One of `"error", "warning", "info", "debug"`, default is `"info"`.
+- ***filename*** _(str)_ absolute or relative CUE sheet file pathname.
+- ***outputdir*** _(str)_ absolute or relative pathname to output files, default is `"."`, the same as file pathname.
+- ***del_orig_files*** _(bool)_ On `True`, schedule the removal of source files after a successful conversion. Default is `False`.
+- ***collection*** _(str)_ adds audio collection sub-dirctories, one of `"author+album", "author", "album"`, default is `""` .
+- ***outputformat*** _(str)_ output format, one of `"wav", "flac", "mp3", "ogg", "opus", "copy"`, default is `"flac"` .
+- ***overwrite*** _(str)_ overwriting options, one of `"ask", "never", "always"`, default is `"ask"`.
+- ***characters_encoding*** _(str)_ characters encoding, for instance `"-utf-8", "ascii", "iso-8859-15"` etc, default is `"auto"`.
+- ***ffmpeg_cmd*** _(str)_ an absolute path command of ffmpeg, default is `"ffmpeg"`
+- ***ffmpeg_add_params*** _(str)_ additionals parameters of FFmpeg (require to be quoted in single quotes), default is `''`.
+- ***ffmpeg_loglevel*** _(str)_ one of `"error", "warning", "info", "verbose", "debug"`, default is `"info"` .
+- ***ffprobe_cmd*** _(str)_ an absolute path command of ffprobe, default is `"ffprobe"`.
+- ***progress_meter*** _(str)_ one of `"tqdm", "standard"`, default is `"standard"`. Note that `tqdm` argument adds `-progress pipe:1 -nostats -nostdin` parameter to the FFmpeg recipes. Keep this in mind if you intend to use these recipes in your program.
+- ***prg_loglevel*** _(str)_ program logging level of tracking events to console. One of `"error", "warning", "info", "debug"`, default is `"info"`.
+- ***dry*** _(bool)_ with `True`, perform the dry run with no changes done to filesystem. From v1.1.1, FFmpeg command arguments are now `list` objects using `dry=False` (default), `str` objects using `dry=True`. This will make the resulting output dynamic, depending on its intended use.
+- ***auto_probe*** _(bool)_ With `True` (default), an automatic probing process (*auto probing*) is performed to populate the `audiotracks` DURATION and `probedata` attributes. Use `auto_probe=False` if you want more control over the flow of tasks, such as using a separate worker thread.
 
 ----   
 > [!NOTE]
@@ -40,8 +41,18 @@ FFCueSplitter(filename='filename', outputdir='.', collection='',
               outputformat='flac', overwrite='ask', ffmpeg_cmd='ffmpeg', 
               ffmpeg_loglevel='info', ffprobe_cmd='ffprobe', ffmpeg_add_params='', 
               progress_meter='standard', dry=False, prg_loglevel='info',
-              del_orig_files=False, characters_encoding='auto')
+              del_orig_files=False, characters_encoding='auto', auto_probe=True)
 ```
+> [!IMPORTANT]
+> :point_right: **Update in version 1.1.1**
+>
+> Using `dry=False` (default), the `commandargs` method returns FFmpeg command arguments as a `list` object, whereas it returns them as a `str` object when `dry=True`. This makes the output of this method dynamic and adaptable to the intended use case.
+>
+> :point_right: **Update in version 1.2.0**
+>
+> If you are integrating `FFCueSplitter` into a graphical interface (GUI), you can set `auto_probe=False` during initialization to parse the CUE sheet immediately without blocking the main thread, and run `probe_audio_sources()` inside a background worker thread (see [Decoupling ffprobe execution](https://github.com/jeanslack/FFcuesplitter/wiki/Usage-from-Python/_edit#decoupling-ffprobe-execution-for-gui--background-worker-threads-or-any) example below)
+
+
 Examples: 
 
 ```python
@@ -62,10 +73,6 @@ Output:
 ```python
 >>> getdata.commandargs(tracks)
 ```
-> [!IMPORTANT]
-> **Update in version 1.1.1**
->
-> Using `dry=False` (default), the `commandargs` method returns FFmpeg command arguments as a `list` object, whereas it returns them as a `str` object when `dry=True`. This makes the output of this method dynamic and adaptable to the intended use case.
 
 Output:   
 ```
@@ -88,6 +95,16 @@ Output:
 
 ```
 [{'streams': [{'index': 0, 'codec_name': 'flac', 'codec_long_name': 'FLAC (Free Lossless Audio Codec)', 'codec_type': 'audio', 'codec_time_base': '1/44100', 'codec_tag_string': '[0][0][0][0]', 'codec_tag': '0x0000', 'sample_fmt': 's16', 'sample_rate': '44100', 'channels': 1, 'channel_layout': 'mono', 'bits_per_sample': 0, 'r_frame_rate': '0/0', 'avg_frame_rate': '0/0', 'time_base': '1/44100', 'start_pts': 0, 'start_time': '0.000000', 'duration_ts': 264600, 'duration': '6.000000', 'bits_per_raw_sample': '16', 'disposition': {'default': 0, 'dub': 0, 'original': 0, 'comment': 0, 'lyrics': 0, 'karaoke': 0, 'forced': 0, 'hearing_impaired': 0, 'visual_impaired': 0, 'clean_effects': 0, 'attached_pic': 0, 'timed_thumbnails': 0}}], 'format': {'filename': 'Three Samples.flac', 'nb_streams': 1, 'nb_programs': 0, 'format_name': 'flac', 'format_long_name': 'raw FLAC', 'start_time': '0.000000', 'duration': '6.000000', 'size': '94480', 'bit_rate': '125973', 'probe_score': 100, 'tags': {'encoder': 'Lavf58.45.100'}}}]
+```
+
+#### Decoupling `ffprobe` execution (for GUI / background worker threads or any)
+
+```python
+>>> from ffcuesplitter.cuesplitter import FFCueSplitter
+>>> decoup = FFCueSplitter(filename="tests/Three Samples_ASCII.cue", auto_probe=False)
+>>> # `decoup.audiotracks` and `decoup.cue.meta.data` are already available here (without `DURATION`)
+>>> tracks = decoup.probe_audio_sources()  # run this inside your worker thread
+>>> cmdargs = decoup.commandargs(tracks)
 ```
 
 ## _FileSystemOperations_
