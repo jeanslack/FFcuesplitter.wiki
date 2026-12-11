@@ -122,7 +122,7 @@ FileSystemOperations(filename='filename', outputdir='.', collection='',
                      outputformat='flac', overwrite='ask', ffmpeg_cmd='ffmpeg', 
                      ffmpeg_loglevel='info', ffprobe_cmd='ffprobe', ffmpeg_add_params='', 
                      progress_meter='standard', dry=False, prg_loglevel='info',
-                     del_orig_files=False, characters_encoding='auto')
+                     del_orig_files=False, characters_encoding='auto', auto_probe=True)
 ```
 Examples: 
 
