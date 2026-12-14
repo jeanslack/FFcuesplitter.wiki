@@ -13,6 +13,7 @@
 - ***overwrite*** _(str)_ overwriting options, one of `"ask", "never", "always"`, default is `"ask"`.
 - ***characters_encoding*** _(str)_ characters encoding, for instance `"-utf-8", "ascii", "iso-8859-15"` etc, default is `"auto"`.
 - ***ffmpeg_cmd*** _(str)_ an absolute path command of ffmpeg, default is `"ffmpeg"`
+- ***ffmpeg_default_args*** _(str)_ Additional parameters to be placed immediately after the ffmpeg executable, which will influence the output behavior (e.g., -hide_banner, -stats, etc.) Default is `"-hide_banner"`.
 - ***ffmpeg_add_params*** _(str)_ additionals parameters of FFmpeg (require to be quoted in single quotes), default is `''`.
 - ***ffmpeg_loglevel*** _(str)_ one of `"error", "warning", "info", "verbose", "debug"`, default is `"info"` .
 - ***ffprobe_cmd*** _(str)_ an absolute path command of ffprobe, default is `"ffprobe"`.
@@ -36,11 +37,14 @@ FFCueSplitter(filename='filename')
 
 FFCueSplitter(**kwargs) 
 
-FFCueSplitter(filename='filename', outputdir='.', collection='', 
-              outputformat='flac', overwrite='ask', ffmpeg_cmd='ffmpeg', 
-              ffmpeg_loglevel='info', ffprobe_cmd='ffprobe', ffmpeg_add_params='', 
-              progress_meter='standard', dry=False, prg_loglevel='info',
-              del_orig_files=False, characters_encoding='auto', auto_probe=True)
+FFCueSplitter(
+    filename='filename', outputdir='.', collection='', 
+    outputformat='flac', overwrite='ask', ffmpeg_cmd='ffmpeg', 
+    ffmpeg_loglevel='info', ffprobe_cmd='ffprobe', ffmpeg_add_params='', 
+    progress_meter='standard', dry=False, prg_loglevel='info',
+    del_orig_files=False, characters_encoding='auto', auto_probe=True,
+    ffmpeg_default_args="-hide_banner",
+)
 ```
 > [!IMPORTANT]
 > :point_right: **Update in version 1.1.1**
@@ -49,7 +53,8 @@ FFCueSplitter(filename='filename', outputdir='.', collection='',
 >
 > :point_right: **Update in version 1.2.0**
 >
-> If you are integrating `FFCueSplitter` into a graphical interface (GUI), you can set `auto_probe=False` during initialization to parse the CUE sheet immediately without blocking the main thread, and run `probe_audio_sources()` inside a background worker thread (see [Decoupling ffprobe execution](https://github.com/jeanslack/FFcuesplitter/wiki/Usage-from-Python/_edit#decoupling-ffprobe-execution-for-gui--background-worker-threads-or-any) example below)
+> - If you are integrating `FFCueSplitter` into a graphical interface (GUI), you can set `auto_probe=False` during initialization to parse the CUE sheet immediately without blocking the main thread, and run `probe_audio_sources()` inside a background worker thread (see [Decoupling ffprobe execution](https://github.com/jeanslack/FFcuesplitter/wiki/Usage-from-Python/_edit#decoupling-ffprobe-execution-for-gui--background-worker-threads-or-any) example below)
+> - Added `ffmpeg_default_args` keyword with "-hide_banner" value.
 
 
 Examples: 
@@ -117,11 +122,14 @@ FileSystemOperations(filename='filename')
 
 FileSystemOperations(**kwargs) 
 
-FileSystemOperations(filename='filename', outputdir='.', collection='', 
-                     outputformat='flac', overwrite='ask', ffmpeg_cmd='ffmpeg', 
-                     ffmpeg_loglevel='info', ffprobe_cmd='ffprobe', ffmpeg_add_params='', 
-                     progress_meter='standard', dry=False, prg_loglevel='info',
-                     del_orig_files=False, characters_encoding='auto', auto_probe=True)
+FileSystemOperations(
+    filename='filename', outputdir='.', collection='', 
+    outputformat='flac', overwrite='ask', ffmpeg_cmd='ffmpeg', 
+    ffmpeg_loglevel='info', ffprobe_cmd='ffprobe', ffmpeg_add_params='', 
+    progress_meter='standard', dry=False, prg_loglevel='info',
+    del_orig_files=False, characters_encoding='auto', auto_probe=True
+    ffmpeg_default_args="-hide_banner",
+)
 ```
 Examples: 
 
