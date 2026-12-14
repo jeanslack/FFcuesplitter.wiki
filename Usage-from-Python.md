@@ -105,7 +105,7 @@ Output:
 
 ```python
 >>> from ffcuesplitter.cuesplitter import FFCueSplitter
->>> decoup = FFCueSplitter(filename="tests/Three Samples_ASCII.cue", auto_probe=False)
+>>> decoup = FFCueSplitter(filename="tests/Three Samples_ASCII.cue", auto_probe=False, ffmpeg_default_args="-hide_banner -stats")
 >>> # `decoup.audiotracks` and `decoup.cue.meta.data` are already available here (without `DURATION`)
 >>> tracks = decoup.probe_audio_sources()  # run this inside your worker thread
 >>> cmdargs = decoup.commandargs(tracks)
