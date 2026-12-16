@@ -54,7 +54,7 @@ FFCueSplitter(
 > :point_right: **Update in version 1.2.0**
 >
 > - If you are integrating `FFCueSplitter` into a graphical interface (GUI), you can set `auto_probe=False` during initialization to parse the CUE sheet immediately without blocking the main thread, and run `probe_audio_sources()` inside a background worker thread (see [Decoupling ffprobe execution](https://github.com/jeanslack/FFcuesplitter/wiki/Usage-from-Python/_edit#decoupling-ffprobe-execution-for-gui--background-worker-threads-or-any) example below)
-> - Added `ffmpeg_default_args` keyword with "-hide_banner" value.
+> - Added `ffmpeg_default_args` keyword with "-hide_banner" default value.
 
 
 Examples: 
