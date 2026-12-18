@@ -80,7 +80,7 @@ The source files, i.e. the CUE file and the associated audio file, can only be p
 ### Output audio format
 
 The following audio formats are available using the `-f` option: `wav`, `flac`, `mp3`, `ogg`, `opus`.   
-If you want to copy the codec and audio format of the source files without re-encoding to preserving the audio quality and speeding up the splitting operation, try to pass the `-c copy` flag to the FFmpeg command line. To do this, use the [--ffmpeg-add-params](https://github.com/jeanslack/FFcuesplitter/wiki/Command-Line-Usage#--ffmpeg-add-params-option) option described below. 
+If you want to copy the codec and audio format of the source files without re-encoding to preserving the audio quality and speeding up the splitting operation, try to pass the `-c copy` flag to the FFmpeg command line parameters. To do this, use the [--ffmpeg-add-params](https://github.com/jeanslack/FFcuesplitter/wiki/Command-Line-Usage#--ffmpeg-add-params-option) option described below.
 
 ### What if the auto-detected encoding of the CUE file is incorrect?
 
@@ -88,13 +88,18 @@ A typical error is the incorrect display of non-ASCII characters (e.g. **è, à,
 
 ### `--ffmpeg-add-params` option
 
-This option allows you to add custom parameters to the ffmpeg command line, such as codec quality, audio bitrate, etc.   
+This option allows you to add custom parameters to the ffmpeg command line, such as preferred codec quality, audio bitrate, or stream copy, etc.   
 > [!IMPORTANT]
 > The additional parameters string must be delimited by an equals sign `=` and enclosed in single quotes `'...'`.
 
 Example:
 
 `ffcuesplitter -i 'file1.cue' -f mp3 --ffmpeg-add-params='-b:a 320k'`
+
+> [!WARNING] 
+> Using the `-c copy` (stream copy) parameter automatically inserts the `-ss` argument after `-i` and may preserve the original packet timestamps in the output file in some formats/containers (notably Ogg/Opus, for example, the file may start at 120.0 seconds instead of 0.0), which may cause problems with some players. To avoid this, it is good practice to add `-avoid_negative_ts make_zero` when using `-c copy` or `-c:a copy` parameters:
+
+`ffcuesplitter -i 'file1.cue' --ffmpeg-add-params='-c copy -avoid_negative_ts make_zero'`
 
 ### The `--ffmpeg-cmd` and `--ffprobe-cmd` options 
 
