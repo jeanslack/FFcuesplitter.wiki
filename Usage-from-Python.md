@@ -116,7 +116,7 @@ Output:
 Essentially, this class is designed to perform write operations to disk. It implements a convenient interface for file system operations, such as overwrite file checking and file destinations, writing files in a temporary context, move files from temporary directory to output directory, and optionally deleting source files. 
 
 > [!CAUTION]
-> Do NOT use the `work_on_temporary_directory()` method if the constructor arguments `dry=True` and `del_orig_files=True` are set. In this context, the `dry=True` argument is ineffective when combined with `del_orig_files=True`; even though the final audio tracks are not written, the source files will still be permanently deleted. 
+> Do NOT use the `work_on_temporary_directory()` method when the constructor arguments `dry=True` and `del_orig_files=True` are both set. In this context, `dry=True` does not prevent file deletion; even though the final audio tracks are not written, the source files will still be permanently deleted.
 
 > [!WARNING]
 > When the `collection` argument is specified—for example, `collection='author+album'`—the `author/album` directory is always created, even when `dry=True`. This is a side effect of using the `work_on_temporary_directory()` method.
