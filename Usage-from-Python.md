@@ -28,7 +28,7 @@
 
 ## _FFCueSplitter_
 
-The FFCueSplitter class was designed for retrieving essential data related to audio track splitting. The data obtained can be used by other applications.
+The FFCueSplitter class was designed for retrieving essential data related to audio track splitting, audio CD information's and some probing properties. You can use this class, along with all its public methods and constructor arguments, without ever actually writing anything to your disks.
 
 Possible constructors (see [Arguments](https://github.com/jeanslack/FFcuesplitter/wiki/Usage-from-Python/#arguments)):
 
@@ -43,7 +43,7 @@ FFCueSplitter(
     ffmpeg_loglevel='info', ffprobe_cmd='ffprobe', ffmpeg_add_params='', 
     progress_meter='standard', dry=False, prg_loglevel='info',
     del_orig_files=False, characters_encoding='auto', auto_probe=True,
-    ffmpeg_default_args="-hide_banner",
+    ffmpeg_default_args="-y -hide_banner",
 )
 ```
 > [!IMPORTANT]
@@ -113,7 +113,10 @@ Output:
 
 ## _FileSystemOperations_
 
-This class represents a control interface designed for splitting audio tracks. It can be used to extend control functions on the Python console or via Python scripts that implement the command line, but it is NOT suitable for graphical interfaces at all. It implements a convenient interface for file system operations, such as overwrite checking functionality for file destinations, writing files in a temporary context, move files from temporary directory to output directory. There is also a specific method for dry mode. 
+Essentially, this class is designed to perform write operations to disk. It implements a convenient interface for file system operations, such as overwrite file checking and file destinations, writing files in a temporary context, move files from temporary directory to output directory, and optionally deleting source files. 
+
+> [!CAUTION]
+> Do NOT use the `work_on_temporary_directory()` method if the constructor arguments `dry=True` and `del_orig_files=True` are set. In this context, the `dry=True` argument is ineffective when combined with `del_orig_files=True`; even though the final audio tracks are not written, the source files will still be permanently deleted. 
 
 Possible constructors (see [Arguments](https://github.com/jeanslack/FFcuesplitter/wiki/Usage-from-Python/#arguments)):
 
@@ -128,7 +131,7 @@ FileSystemOperations(
     ffmpeg_loglevel='info', ffprobe_cmd='ffprobe', ffmpeg_add_params='', 
     progress_meter='standard', dry=False, prg_loglevel='info',
     del_orig_files=False, characters_encoding='auto', auto_probe=True
-    ffmpeg_default_args="-hide_banner",
+    ffmpeg_default_args="-y -hide_banner",
 )
 ```
 Examples: 
