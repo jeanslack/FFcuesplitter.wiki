@@ -19,96 +19,103 @@ ffcuesplitter -i FILENAMES DIRNAMES [FILENAMES DIRNAMES ...]
               [-h]   
               [--version]   
 ```
+
 ## Description
 
 ### What does the program do?
 
-The program takes one or more input files of type **"CUE"** sheet and/or directories containing such files and, by default, writes split audio tracks to the same directory as the input files using `.flac` output format (default).
+This utility processes one or more **CUE** sheet files (or folders containing them) and splits the associated audio image into separate tracks. By default, the resulting tracks are saved in the `.flac` format inside the same folder as the source files.
 
 ### How do I specify the input?
 
-Just give the `-i` option and pass one or more input files or directories to the program as arguments separated by spaces from each other, for example:   
+Use the `-i` flag followed by one or more space-separated file paths or directory paths:
 
-just a file
+* **Single file:**
+  ```bash
+  ffcuesplitter -i 'album.cue'
+  ```
+* **Single directory:**
+  ```bash
+  ffcuesplitter -i '/music/rips'
+  ```
+* **Mixed paths:**
+  ```bash
+  ffcuesplitter -i 'album1.cue' '/music/rips' '/music/archive' 'album2.cue'
+  ```
+### How can I process multiple CUE files at once?
 
-`ffcuesplitter -i 'file1.cue'`
+If your CUE files are stored across several folders, pass all their paths to the `-i` option. If they are nested inside subfolders, add the `-r` flag.
 
-just a directory
-
-`ffcuesplitter -i '/my/directory1'`
-
-mixed
-
-`ffcuesplitter -i 'file1.cue' '/my/directory1' 'my/directory2' 'file2.cue' ...`
-
-### Well how can I process a bunch of cue files at once?
-
-If you have many cue files in multiple directories on your file system, then just pass them as an argument to the `-i` option.
-If instead all your cue files are cataloged in various sub-directories you should use the procedure above but using the `-r` option.
-The `-r` option works recursively with directories only and expect no arguments. It is used to search for CUE sheet files based on the `.cue` suffix in all sub-directories starting from a base directory (called root directory). A base directory it is the one you passed as an argument to the `-i` option. If you didn't passed at least a directory as argument this option will simply do nothing.
+The `-r` option works recursively on directories only and expects no arguments. It searches for `.cue` files across all subfolders starting from the root directories provided via `-i`. If no directory is passed as an argument, this flag has no effect.
 
 ### How do I specify the output?
 
-You can specify a single output directory for all split files using the `-o` option. If you specify a directory that doesn't exist yet, it will be created automatically. If no `-o` option is specified, the output files will be written to the default output directory, the same as input file(s).
+Use the `-o` option to set a single destination folder for all extracted tracks. If the target directory does not exist yet, it is created automatically. When `-o` is omitted, files are written to the same folder as the input source.
 
-Example:
-
-`ffcuesplitter -i 'file1.cue' -o '/My/new/directory'`
+```bash
+ffcuesplitter -i 'album.cue' -o '/music/extracted'
+```
 
 ### Automatically generate audio collection directories
 
-Usually, music album collections are cataloged in sub-directories with the author and album names. You can do this by using the `-c` option to define a hierarchy for the audio collection, for example: `Author/Album/TrackNumber - Title` .   
-This option expects one of the following arguments: `author+album`, `author`, `album`
+Music libraries are commonly organized into folders named after the artist and album. Use the `-c` option to build this hierarchy automatically (for example: `Author/Album/TrackNumber - Title`).
 
-- `author+album` Creates two more sub-directories with author and album names in a specified or default destination path.
-- `author` Creates a single sub-directories with the author's name in the specified or default destination path.
-- `album` Creates a single sub-directories with the album name in the specified or default destination path.
+This option accepts one of the following values: `author+album`, `author`, or `album`.
+
+* `author+album`: Creates nested author and album subdirectories inside the destination path.
+* `author`: Creates a single subdirectory named after the author inside the destination path.
+* `album`: Creates a single subdirectory named after the album inside the destination path.
 
 ### Overwrite existing files
 
-By default, the program will ask the user to make a choice in the case of already existing files. However you can specify a different action using the `-ow` option. The `-ow` option expects one of the following arguments: `ask`, `never`, `always`.
+By default, the program prompts you for confirmation before overwriting an existing file. You can change this behavior using the `-ow` option, which accepts `ask`, `never`, or `always` (the default is `ask`):
 
-- `ask` Is the default option which will always ASK for a user response for each file to be overwritten.
-- `never` It will never overwrite files that already exist in the destination path.
-- `always` Force overwrite existing files. Will always overwrite files that already exist in the destination path.
+* `ask`: Prompts for confirmation before overwriting each existing file.
+* `never`: Skips any file that already exists in the destination path.
+* `always`: Overwrites existing files automatically without asking.
 
 ### Can I remove the source files?
 
-The source files, i.e. the CUE file and the associated audio file, can only be permanently removed after the new split audio tracks have been successfully created. To schedule the removal of the source files simply use the `-del` or `--del-orig-files` option.   
-**Do this at your own risk.**
+The source files (both the `.cue` sheet and the original audio image) can be permanently deleted once all split tracks have been created. To enable this behavior, pass the `-del` or `--del-orig-files` flag.
+
+> [!CAUTION]
+> Source files are permanently deleted and cannot be recovered. Use this option at your own risk.
 
 ### Output audio format
 
-The following audio formats are available using the `-f` option: `wav`, `flac`, `mp3`, `ogg`, `opus`.   
-If you want to copy the codec and audio format of the source files without re-encoding to preserving the audio quality and speeding up the splitting operation, try to pass the `-c copy` flag to the FFmpeg command line parameters. To do this, use the [--ffmpeg-add-params](https://github.com/jeanslack/FFcuesplitter/wiki/Command-Line-Usage#--ffmpeg-add-params-option) option described below.
+Use the `-f` option to select one of the supported output formats: `wav`, `flac`, `mp3`, `ogg`, or `opus` (the default is `flac`).
+
+To copy the original audio stream without re-encoding—preserving lossless quality and speeding up the process—pass `-c copy` through the [`--ffmpeg-add-params`](#--ffmpeg-add-params-option) option described below.
 
 ### What if the auto-detected encoding of the CUE file is incorrect?
 
-A typical error is the incorrect display of non-ASCII characters (e.g. **è, à, ç, ì, ò,** etc.). Unfortunately, each character set detector is highly dependent on the amount of content available, and on very small text content it would lead to a higher error margin. To correct this typical error you can use the `-ce` option and type the correct encoding as an argument. By default it is `auto`.
+A common issue is the garbled display of non-ASCII characters (such as **è, à, ç, ì, ò**). Because character set detection depends on text length, short `.cue` files carry a higher margin of error. To fix this, specify the exact character encoding using the `-ce` option (the default is `auto`).
 
-### `--ffmpeg-add-params` option
+### Custom FFmpeg arguments (`--ffmpeg-add-params`)
 
-This option allows you to add custom parameters to the ffmpeg command line, such as preferred codec quality, audio bitrate, or stream copy, etc.   
+Pass extra flags straight to the underlying FFmpeg command, such as custom bitrates, codec tweaks, or direct stream copying.
+
 > [!IMPORTANT]
-> The additional parameters string must be delimited by an equals sign `=` and enclosed in single quotes `'...'`.
+> Always join the parameter string with an equals sign (`=`) and wrap it in single quotes (`'...'`).
 
-Example:
+```bash
+ffcuesplitter -i 'album.cue' -f mp3 --ffmpeg-add-params='-b:a 320k'
+```
 
-`ffcuesplitter -i 'file1.cue' -f mp3 --ffmpeg-add-params='-b:a 320k'`
+> [!WARNING]
+> Enabling stream copy (`-c copy`) places `-ss` after the input flag, which can retain non-zero packet timestamps in containers like Ogg or Opus and confuse some media players. Pair it with `-avoid_negative_ts make_zero` to reset track start times:
+>
+> ```bash
+> ffcuesplitter -i 'album.cue' --ffmpeg-add-params='-c copy -avoid_negative_ts make_zero'
+> ```
 
-> [!WARNING] 
-> Using the `-c copy` (stream copy) parameter automatically inserts the `-ss` argument after `-i` and may preserve the original packet timestamps in the output file in some formats/containers (notably Ogg/Opus, for example, the file may start at 120.0 seconds instead of 0.0), which may cause problems with some players. To avoid this, it is good practice to add `-avoid_negative_ts make_zero` when using `-c copy` or `-c:a copy` parameters:
+### Custom executable paths (`--ffmpeg-cmd`, `--ffprobe-cmd`)
 
-`ffcuesplitter -i 'file1.cue' --ffmpeg-add-params='-c copy -avoid_negative_ts make_zero'`
+Override the default system binaries by supplying either a full filesystem path or any executable name reachable via `$PATH` (defaults to `ffmpeg` and `ffprobe`).
 
-### The `--ffmpeg-cmd` and `--ffprobe-cmd` options 
+### FFmpeg verbosity (`--ffmpeg-loglevel`)
 
-Each of these options sets the full path to the executable other than the system default. Or you can provide the filename available at `$PATH`. By default it is `ffmpeg` and `ffprobe` respectively.
-
-### `--ffmpeg-loglevel` option
-
-The log level option allows you to specify a log level for messages given by FFmpeg while processing files. This option expects one of the following arguments: `error`, `warning`, `info`, `verbose`, `debug`, default is `info`.
-For the meaning of log levels please see the [FFmpeg documentation](https://ffmpeg.org/ffmpeg.html#Generic-options).
+Control the detail level of messages emitted by FFmpeg during conversion. Accepted values are `error`, `warning`, `info`, `verbose`, and `debug` (default is `info`). Refer to the [FFmpeg Generic Options](https://ffmpeg.org "FFmpeg Generic Options documentation") for details on each level.
 
 ### Progress meter mode (`-p`, `--progress-meter`)
 
@@ -120,15 +127,19 @@ Specifies how processing progress is displayed when running FFmpeg. This option 
 > [!NOTE]
 > Setting `-p` to `tqdm` appends `-progress pipe:1 -nostats -nostdin` to the FFmpeg command line, whereas `standard` leaves the command unchanged. Keep this in mind if you intend to adapt or reuse the generated recipes on your own.
 
-### `--dry` option
+### Dry run (`--dry`)
 
-The `--dry` option perform the dry run with no changes done to filesystem. Only show what would be done.
-You may enjoy using this option to try and see the results of many of the options described above.
+Performs a dry run without making any changes to the filesystem, showing only what would be executed. This is useful for previewing the results of your chosen options before running the actual conversion.
 
-### `--prg-loglevel` option
+### Program verbosity (`--prg-loglevel`)
 
-Set the program logging level of tracking events to console. It expects one of the following arguments: `debug`, `info`, `warning`, `error`, default is `info`.
+Sets the logging level for application events printed to the console. Accepted values are `debug`, `info`, `warning`, and `error` (the default is `info`).
 
-### `-h` and `--version` options
+### Help and version (`-h`, `--version`)
 
-The `-h` option gives you help for all program options. The `--version` option will give you the program version and release date
+* `-h`, `--help`: Displays the help message listing all available options.
+* `--version`: Prints the installed version and release date.
+
+
+
+
