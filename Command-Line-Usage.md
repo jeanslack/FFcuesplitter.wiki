@@ -110,15 +110,15 @@ Each of these options sets the full path to the executable other than the system
 The log level option allows you to specify a log level for messages given by FFmpeg while processing files. This option expects one of the following arguments: `error`, `warning`, `info`, `verbose`, `debug`, default is `info`.
 For the meaning of log levels please see the [FFmpeg documentation](https://ffmpeg.org/ffmpeg.html#Generic-options).
 
-### Progress meter mode `-p` `--progress-meter`
+### Progress meter mode (`-p`, `--progress-meter`)
 
-The progress meter mode is how processing progress is displayed when running FFmpeg. This option expects one of the following arguments: `tqdm`, `standard`, default is `tqdm`. Unlike `tqdm`, the `standard` option only prints output to the console, it does not write it to the log file.
+Specifies how processing progress is displayed when running FFmpeg. This option accepts either `tqdm` or `standard` (the default is `tqdm`). Unlike `tqdm`, the `standard` mode only prints output to the console and does not write it to the log file.
 
-- `tqdm` show a progress bar and a few other data in the command line output.
-- `standard` shows typical progress with FFmpeg's more or less verbose output messages.
+* `tqdm`: Displays a progress bar along with additional processing details in the command-line output.
+* `standard`: Displays FFmpeg's default, more verbose progress messages.
 
 > [!NOTE]
-> Note that `tqdm` argument  adds `-progress pipe:1 -nostats -nostdin` parameter to the FFmpeg recipes. Keep this in mind if you intend to use the recipes in your own way.
+> Setting `-p` to `tqdm` appends `-progress pipe:1 -nostats -nostdin` to the FFmpeg command line, whereas `standard` leaves the command unchanged. Keep this in mind if you intend to adapt or reuse the generated recipes on your own.
 
 ### `--dry` option
 
